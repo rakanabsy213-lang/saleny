@@ -177,8 +177,26 @@ body.phone .lg{grid-template-columns:repeat(3,1fr)}
 #snowCv{position:fixed;inset:0;z-index:14998;pointer-events:none}
 body.snowy::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:14997;box-shadow:inset 0 0 26px 4px rgba(255,255,255,.28)}
 .snowy .mc,.snowy .bc,.snowy .tm,.snowy .tp,.snowy .box,.snowy .hi,.snowy .gc{position:relative}
-.snowy .mc::before,.snowy .bc::before,.snowy .tm::before,.snowy .tp::before,.snowy .box::before,.snowy .hi::before,.snowy .gc::before,.snowy .cat::before{content:'';position:absolute;top:-6px;left:8%;right:8%;height:12px;background:#fff;border-radius:12px 12px 6px 6px;box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:3;pointer-events:none}
+.snowy .mc::before,.snowy .bc::before,.snowy .tm::before,.snowy .tp::before,.snowy .box::before,.snowy .hi::before,.snowy .gc::before,.snowy .cat::before{content:'';position:absolute;top:-10px;left:3%;width:94%;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cfe3f7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%2020C0%2012%206%208%2014%209C18%202%2030%200%2038%206C46%200%2060%202%2066%208C76%203%2088%204%2094%209C102%201%20116%201%20122%208C132%203%20146%204%20152%209C160%202%20176%203%20182%2010C192%208%20200%2012%20200%2020Z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E") no-repeat center/100% 100%;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .snowy .cat::before{top:0}
+#snowGround svg{position:absolute;left:0;bottom:0}
+html.phoneview{background:#0b0414}
+.phoneview #snowGround,.phoneview #snowCv{left:50%;right:auto;width:min(430px,100vw);transform:translateX(-50%)}
+.phoneview #snowTop{left:50%;right:auto;width:min(430px,100vw);transform:translateX(-50%) scaleY(-1)}
+body.phone.snowy::after{left:50%;right:auto;width:min(430px,100vw);transform:translateX(-50%)}
+@supports (height:100dvh){.screen{min-height:100dvh}}
+.cat .nm small{display:block;font-size:12px;font-weight:700;color:#fbcfe8}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:340px;margin:10px auto}
+.sp{aspect-ratio:1;border:0;border-radius:24px;opacity:.5;transition:.1s}.sp.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 30px #fff}
+.og{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:340px;margin:10px auto}
+.ob{aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:var(--card);color:#fff;font-family:inherit;font-size:24px;font-weight:900}.ob.ok{background:#059669;border-color:#6ee7b7;opacity:.6}
+.xg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:10px auto}
+.xc{aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:inherit;font-size:44px;font-weight:900;color:#fff}.xc.x{color:#f472b6}.xc.o{color:#60a5fa}
+.rope{position:relative;height:16px;border-radius:8px;background:var(--deep);margin:24px 0;direction:ltr}
+.rope i{position:absolute;top:-8px;left:50%;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--pink);transition:left .08s;box-shadow:0 0 14px var(--pink)}
+.trow{display:flex;gap:12px;direction:ltr}.trow button{flex:1;height:170px;font-size:20px}
+.qd{text-align:center;font-size:40px;font-weight:900;margin:14px 0;direction:ltr}
+.mb.tx{font-size:15px;padding:4px;text-align:center;line-height:1.2}.mb img{width:80%;border-radius:4px}
 /* admin */
 #adminPanel{position:fixed;bottom:12px;right:12px;width:340px;max-width:92vw;max-height:70vh;background:rgba(26,11,46,.97);border:2px solid var(--pink);border-radius:16px;z-index:25000;display:flex;flex-direction:column;overflow:hidden;font-size:13px}
 #adminPanel .ph{background:linear-gradient(90deg,var(--pink),#9333ea);padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
@@ -279,9 +297,17 @@ body.snowy::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:
 <div id="judge" class="help" style="display:none;margin-top:16px"><button id="j0" onclick="judge(0)"></button><button id="j1" onclick="judge(1)"></button><button onclick="judge(-1)">ولا أحد</button></div>
 </div>
 
+<div id="gSetup" class="screen">
+<button class="back" onclick="show('homeScreen')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button>
+<h2 class="t">الألعاب</h2><p class="hint">كل فريق يختار 3 ألعاب</p><p class="hint" id="gsCount"></p>
+<div class="teams2"><div class="tp"><h3>الفريق الأول</h3><input id="sn0" class="inp" maxlength="14" placeholder="اسم الفريق" oninput="gupd()"></div><div class="tp"><h3>الفريق الثاني</h3><input id="sn1" class="inp" maxlength="14" placeholder="اسم الفريق" oninput="gupd()"></div></div>
+<div class="grid" id="gsGrid"></div>
+<button class="btn wide" id="gsGo" disabled onclick="startG()">ابدأ الألعاب</button>
+</div>
+
 <div id="gamesScreen" class="screen">
 <button class="back" onclick="show('homeScreen')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button>
-<div class="teams"><div class="tm" id="gt0"><input id="gn0" class="inp" maxlength="14" placeholder="الفريق الأول"><b id="gs0">0</b></div><div class="tm" id="gt1"><input id="gn1" class="inp" maxlength="14" placeholder="الفريق الثاني"><b id="gs1">0</b></div></div>
+<div class="teams"><div class="tm" id="gt0"><small id="gn0"></small><b id="gs0">0</b></div><div class="tm" id="gt1"><small id="gn1"></small><b id="gs1">0</b></div></div>
 <p class="hint" id="gTurn" style="margin-top:14px"></p>
 <div class="gcards" id="gCards"></div>
 </div>
@@ -667,7 +693,7 @@ const S0 = { sound: true, vol: .5, timer: 30, size: 1, anim: true, phone: false,
 let S; try { S = { ...S0, ...JSON.parse(localStorage.getItem('saleny_set') || '{}') }; } catch (e) { S = { ...S0 }; }
 function applyS() {
   sound = S.sound; vol = S.vol; document.body.style.zoom = S.size;
-  document.documentElement.classList.toggle('noanim', !S.anim); document.body.classList.toggle('phone', S.phone);
+  document.documentElement.classList.toggle('noanim', !S.anim); document.body.classList.toggle('phone', S.phone); document.documentElement.classList.toggle('phoneview', S.phone);
   $('sIcon').className = 'fa-solid ' + (sound ? 'fa-volume-high' : 'fa-volume-xmark');
 }
 function saveS() { try { localStorage.setItem('saleny_set', JSON.stringify(S)); } catch (e) {} }
@@ -714,42 +740,78 @@ async function showAnsImg(box, a, c) {
   if (u && G.q === tok && box.isConnected) { const im = new Image(); im.alt = ''; im.onload = () => { box.textContent = ''; box.appendChild(im); }; im.src = u; }
 }
 // ---- games mode (two teams) ----
-const GM = [['لعبة الذاكرة', 'clone', 600, mem], ['سباق الضغط', 'hand-pointer', 200, tapg], ['أسرع ردّ فعل', 'bolt', 200, react], ['خمّن الرقم', 'question', 400, guess]];
-let G2 = { s: [0, 0], turn: 0, done: new Set() };
-const gnm = i => $('gn' + i).value.trim() || (i ? 'الفريق الثاني' : 'الفريق الأول');
-function startGames() { G2 = { s: [0, 0], turn: 0, done: new Set() }; $('gn0').value = ''; $('gn1').value = ''; gboard(); show('gamesScreen'); }
+const ICO = ['star', 'heart', 'moon', 'sun', 'bolt', 'leaf', 'fire', 'gem'].map(n => { const h = '<i class="fa-solid fa-' + n + '"></i>'; return [h, h]; });
+const FLG = [['مصر', 'eg'], ['السعودية', 'sa'], ['الأردن', 'jo'], ['الكويت', 'kw'], ['قطر', 'qa'], ['الإمارات', 'ae'], ['المغرب', 'ma'], ['تركيا', 'tr']].map(([n, c]) => ['<img src="https://flagcdn.com/w160/' + c + '.png" alt="" onerror="this.replaceWith(document.createTextNode(\'' + c.toUpperCase() + '\'))">', n]);
+const CAP = [['مصر', 'القاهرة'], ['السعودية', 'الرياض'], ['الأردن', 'عمّان'], ['فرنسا', 'باريس'], ['اليابان', 'طوكيو'], ['تركيا', 'أنقرة'], ['ألمانيا', 'برلين'], ['إيطاليا', 'روما']];
+const MTH = [['3×4', '12'], ['5×6', '30'], ['7×8', '56'], ['9×9', '81'], ['12×3', '36'], ['6×7', '42'], ['8×8', '64'], ['11×5', '55']];
+const WORDS = ['مدرسة', 'سيارة', 'حديقة', 'مكتبة', 'طائرة', 'مطعم', 'شجرة', 'هاتف', 'كتاب', 'نافذة', 'سمكة', 'ساعة'];
+const GM = [
+  ['ذاكرة الرموز', 'clone', 200, ['#7c3aed', '#4c1d95'], (a, N, d) => memo(a, N, d, ICO)],
+  ['ذاكرة الأعلام', 'flag', 400, ['#2563eb', '#172554'], (a, N, d) => memo(a, N, d, FLG)],
+  ['ذاكرة العواصم', 'city', 400, ['#0d9488', '#134e4a'], (a, N, d) => memo(a, N, d, CAP)],
+  ['ذاكرة الحساب', 'calculator', 600, ['#ea580c', '#7c2d12'], (a, N, d) => memo(a, N, d, MTH)],
+  ['تسلسل الألوان', 'palette', 600, ['#db2777', '#500724'], simon],
+  ['رتّب الأرقام', 'arrow-down-1-9', 200, ['#16a34a', '#14532d'], ordr],
+  ['إكس أو', 'xmark', 400, ['#9333ea', '#3b0764'], xo],
+  ['شدّ الحبل', 'hand-fist', 200, ['#dc2626', '#7f1d1d'], tug],
+  ['أسرع حساب', 'bolt', 600, ['#ca8a04', '#713f12'], duel],
+  ['كلمات مبعثرة', 'shuffle', 400, ['#0891b2', '#164e63'], scr]];
+let G2 = {}; const gown = new Map();
+const snm = i => $('sn' + i).value.trim() || (i ? 'الفريق الثاني' : 'الفريق الأول');
+const gcnt = t => [...gown.values()].filter(v => v === t).length;
+function startGames() {
+  gown.clear(); const g = $('gsGrid'); g.innerHTML = '';
+  GM.forEach((m, i) => {
+    const b = document.createElement('button'); b.className = 'cat'; b.style.setProperty('--c1', m[3][0]); b.style.setProperty('--c2', m[3][1]);
+    b.innerHTML = '<div class="art"><i class="fa-solid fa-' + m[1] + '"></i></div><span class="nm"><b></b><small></small></span><em class="tag"></em>';
+    b.querySelector('b').textContent = m[0]; b.querySelector('small').textContent = m[2] + ' نقطة';
+    b.onclick = () => { click(); if (gown.has(i)) gown.delete(i); else { const t = gcnt(0) < 3 ? 0 : 1; if (t && gcnt(1) >= 3) return showToast('كل فريق يختار 3 ألعاب فقط'); gown.set(i, t); } gupd(); };
+    g.appendChild(b);
+  });
+  show('gSetup'); gupd();
+}
+function gupd() {
+  document.querySelectorAll('#gsGrid .cat').forEach((b, i) => { const t = gown.get(i); b.classList.toggle('sel', t !== undefined); b.classList.toggle('t1', t === 1); b.querySelector('.tag').textContent = t === undefined ? '' : snm(t); });
+  $('gsCount').textContent = snm(0) + ': ' + gcnt(0) + '/3 — ' + snm(1) + ': ' + gcnt(1) + '/3';
+  $('gsGo').disabled = gcnt(0) < 3 || gcnt(1) < 3;
+}
+function startG() {
+  G2 = { n: [snm(0), snm(1)], s: [0, 0], turn: 0, done: new Set(), list: [...gown].sort((a, b) => a[0] - b[0]).map(([i, o]) => ({ i, o })) };
+  gboard(); show('gamesScreen');
+}
 function gboard() {
   const box = $('gCards'); box.textContent = '';
-  GM.forEach((g, i) => {
-    const b = document.createElement('button'); b.className = 'gc'; b.disabled = G2.done.has(i);
-    b.innerHTML = '<i class="fa-solid fa-' + g[1] + '"></i><span></span><em></em>'; b.children[1].textContent = g[0]; b.children[2].textContent = g[2] + ' نقطة';
-    b.onclick = () => playG(i); box.appendChild(b);
+  G2.list.forEach((e, k) => {
+    const m = GM[e.i], b = document.createElement('button'); b.className = 'gc'; b.disabled = G2.done.has(k);
+    b.style.background = 'linear-gradient(160deg,' + m[3][0] + ',' + m[3][1] + ')'; b.style.borderColor = e.o ? '#c4b5fd' : '#fbcfe8';
+    b.innerHTML = '<i class="fa-solid fa-' + m[1] + '"></i><span></span><em></em>'; b.children[1].textContent = m[0]; b.children[2].textContent = m[2] + ' نقطة — ' + G2.n[e.o];
+    b.onclick = () => playG(k); box.appendChild(b);
   });
-  [0, 1].forEach(i => { $('gs' + i).textContent = G2.s[i]; $('gt' + i).classList.toggle('act', i === G2.turn); });
-  $('gTurn').textContent = 'الدور على: ' + gnm(G2.turn);
-  if (G2.done.size === GM.length) gEnd();
+  [0, 1].forEach(i => { $('gn' + i).textContent = G2.n[i]; $('gs' + i).textContent = G2.s[i]; $('gt' + i).classList.toggle('act', i === G2.turn); });
+  $('gTurn').textContent = 'الدور على: ' + G2.n[G2.turn];
+  if (G2.done.size === G2.list.length) gEnd();
 }
-function playG(i) {
-  click(); show('gPlay'); $('gpT').textContent = GM[i][0];
+function playG(k) {
+  click(); const m = GM[G2.list[k].i]; show('gPlay'); $('gpT').textContent = m[0];
   const done = w => {
-    if (w >= 0) { G2.s[w] += GM[i][2]; celebrate(gnm(w) + ' +' + GM[i][2]); }
-    G2.done.add(i); G2.turn = 1 - G2.turn;
-    setTimeout(() => { gboard(); if (G2.done.size < GM.length) show('gamesScreen'); }, w >= 0 ? 2200 : 900);
+    if (w >= 0) { G2.s[w] += m[2]; celebrate(G2.n[w] + ' +' + m[2]); }
+    G2.done.add(k); G2.turn = 1 - G2.turn;
+    setTimeout(() => { gboard(); if (G2.done.size < G2.list.length) show('gamesScreen'); }, w >= 0 ? 2300 : 1100);
   };
-  GM[i][3]($('gArea'), [gnm(0), gnm(1)], done);
+  m[4]($('gArea'), G2.n, done);
 }
 function gEnd() {
-  const [a, b] = G2.s, n = [gnm(0), gnm(1)];
+  const [a, b] = G2.s, n = G2.n;
   $('rMsg').textContent = a === b ? 'تعادل!' : 'الفائز: ' + n[a > b ? 0 : 1];
   $('rScore').textContent = a + ' : ' + b; $('rSum').textContent = n[0] + ' — ' + n[1];
-  const rec = { name: 'الألعاب', n, s: [a, b], cats: GM.map(g => g[0]), at: Date.now() };
+  const rec = { name: 'الألعاب', n, s: [a, b], cats: G2.list.map(e => GM[e.i][0]), at: Date.now() };
   try { const h = JSON.parse(localStorage.getItem('saleny_hist') || '[]'); h.unshift(rec); localStorage.setItem('saleny_hist', JSON.stringify(h.slice(0, 50))); } catch (e) {}
   if (window.saveGame) window.saveGame(rec);
   R.again = startGames; show('resultScreen');
   if (a !== b) celebrate('الفائز: ' + n[a > b ? 0 : 1]);
 }
-function mem(a, N, done) {
-  const sym = ['star', 'heart', 'moon', 'sun', 'bolt', 'leaf', 'fire', 'gem'];
+const win = (x, y) => x === y ? -1 : x > y ? 0 : 1;
+function memo(a, N, done, pairs) {
   let t = 0, sc = [0, 0], open = [], lock = false, found = 0;
   a.innerHTML = '<div class="mscore"></div><div class="mgrid"></div>';
   const g = a.lastChild, sb = a.firstChild;
@@ -759,87 +821,147 @@ function mem(a, N, done) {
     c.classList.add('up'); beep(600, .08); open.push(c);
     if (open.length < 2) return;
     lock = true; const [x, y] = open; open = [];
-    if (x.dataset.s === y.dataset.s) setTimeout(() => { x.classList.add('ok'); y.classList.add('ok'); sc[t]++; found++; beep(780); lock = false; info(); if (found === 8) done(sc[0] === sc[1] ? -1 : sc[0] > sc[1] ? 0 : 1); }, 500);
-    else setTimeout(() => { x.classList.remove('up'); y.classList.remove('up'); t = 1 - t; lock = false; info(); }, 900);
+    if (x.dataset.k === y.dataset.k) setTimeout(() => { x.classList.add('ok'); y.classList.add('ok'); sc[t]++; found++; beep(780); lock = false; info(); if (found === pairs.length) done(win(sc[0], sc[1])); }, 500);
+    else setTimeout(() => { x.classList.remove('up'); y.classList.remove('up'); t = 1 - t; lock = false; info(); }, 1000);
   };
-  sh([...sym, ...sym]).forEach(s => {
-    const c = document.createElement('button'); c.className = 'mc2'; c.dataset.s = s;
-    c.innerHTML = '<div class="mi"><b class="mf"><i class="fa-solid fa-question"></i></b><b class="mb"><i class="fa-solid fa-' + s + '"></i></b></div>';
+  sh(pairs.flatMap((p, i) => [[i, p[0]], [i, p[1]]])).forEach(([k, h]) => {
+    const c = document.createElement('button'); c.className = 'mc2'; c.dataset.k = k;
+    c.innerHTML = '<div class="mi"><b class="mf"><i class="fa-solid fa-question"></i></b><b class="mb' + (h[0] === '<' ? '' : ' tx') + '">' + h + '</b></div>';
     c.onclick = () => flip(c); g.appendChild(c);
   });
   info();
 }
-function tapg(a, N, done) {
+function simon(a, N, done) {
+  const col = ['#ef4444', '#22c55e', '#3b82f6', '#facc15'], fr = [330, 415, 520, 660], best = [0, 0];
+  let seq = [], t = 0, inp = 0, busy = true;
+  a.innerHTML = '<p class="hint"></p><div class="sg"></div>'; const p = a.firstChild, g = a.lastChild;
+  const pads = col.map((c, i) => { const b = document.createElement('button'); b.className = 'sp'; b.style.background = c; b.onclick = () => press(i); g.appendChild(b); return b; });
+  const lit = (i, ms = 350) => new Promise(r => { pads[i].classList.add('lit'); beep(fr[i], ms / 1000); setTimeout(() => { pads[i].classList.remove('lit'); setTimeout(r, 150); }, ms); });
+  const play = async () => {
+    busy = true; p.textContent = N[t] + ': احفظ التسلسل'; seq.push(Math.floor(Math.random() * 4));
+    await new Promise(r => setTimeout(r, 600)); for (const i of seq) await lit(i);
+    inp = 0; busy = false; p.textContent = N[t] + ': دورك — المرحلة ' + seq.length;
+  };
+  const press = async i => {
+    if (busy) return; busy = true; await lit(i, 200);
+    if (i !== seq[inp]) {
+      best[t] = seq.length - 1; p.textContent = N[t] + ' أخطأ! وصل إلى المرحلة ' + best[t]; beep(200, .4); seq = [];
+      if (t === 0) { t = 1; setTimeout(play, 1600); } else setTimeout(() => done(win(best[0], best[1])), 1300);
+      return;
+    }
+    inp++; if (inp === seq.length) setTimeout(play, 700); else busy = false;
+  };
+  play();
+}
+function ordr(a, N, done) {
   const r = [0, 0]; let t = 0;
   const turn = () => {
-    a.innerHTML = '<p class="hint"></p><button class="btn big2"></button>';
-    const p = a.firstChild, b = a.lastChild; let n = 0, run = false, left = 10;
-    p.textContent = N[t] + ': اضغط ابدأ ثم اضغط الزر بأسرع ما تقدر لمدة 10 ثواني'; b.textContent = 'ابدأ';
-    b.onclick = () => {
-      if (!run) {
-        run = true; b.textContent = 'اضغط! 0';
-        const iv = setInterval(() => {
-          left--; p.textContent = N[t] + ' — ' + left;
-          if (left <= 0) { clearInterval(iv); b.disabled = true; r[t] = n; if (t === 0) { t = 1; setTimeout(turn, 1200); } else { p.textContent = N[0] + ' ' + r[0] + '  |  ' + N[1] + ' ' + r[1]; done(r[0] === r[1] ? -1 : r[0] > r[1] ? 0 : 1); } }
-        }, 1000);
-      } else { n++; b.textContent = 'اضغط! ' + n; beep(500, .04); }
-    };
+    a.innerHTML = '<p class="hint"></p><div class="og"></div>'; const p = a.firstChild, g = a.lastChild; let nx = 1, t0 = 0;
+    p.textContent = N[t] + ': اضغط الأرقام من 1 إلى 12 بالترتيب بأسرع ما تقدر';
+    sh([...Array(12).keys()].map(x => x + 1)).forEach(v => {
+      const b = document.createElement('button'); b.className = 'ob'; b.textContent = v;
+      b.onclick = () => {
+        if (!t0) t0 = performance.now(); if (v !== nx) { beep(200, .1); return; }
+        b.classList.add('ok'); b.disabled = true; nx++; beep(600, .05);
+        if (nx > 12) {
+          r[t] = (performance.now() - t0) / 1000;
+          if (t === 0) { p.textContent = N[0] + ': ' + r[0].toFixed(2); t = 1; setTimeout(turn, 1500); }
+          else { p.textContent = N[0] + ' ' + r[0].toFixed(2) + '  |  ' + N[1] + ' ' + r[1].toFixed(2); done(win(r[1], r[0])); }
+        }
+      };
+      g.appendChild(b);
+    });
   };
   turn();
 }
-function react(a, N, done) {
-  const r = [0, 0]; let t = 0;
-  const turn = () => {
-    a.innerHTML = '<p class="hint"></p><button class="rbox"></button>';
-    const p = a.firstChild, b = a.lastChild; let st = 0, t0 = 0, to;
-    p.textContent = N[t] + ': اضغط عندما يتحول اللون إلى الأخضر'; b.textContent = 'اضغط للبدء';
-    const fin = () => {
-      st = 3; b.className = 'rbox'; b.textContent = r[t] === 9999 ? 'بدري!' : r[t] + ' ms'; beep(r[t] === 9999 ? 220 : 780, .2);
-      if (t === 0) { t = 1; setTimeout(turn, 1500); }
-      else { p.textContent = N[0] + ' ' + (r[0] === 9999 ? '—' : r[0] + ' ms') + '  |  ' + N[1] + ' ' + (r[1] === 9999 ? '—' : r[1] + ' ms'); done(r[0] === r[1] ? -1 : r[0] < r[1] ? 0 : 1); }
+function xo(a, N, done) {
+  const b = Array(9).fill(''), L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]; let t = 0, over = false;
+  a.innerHTML = '<p class="hint"></p><div class="xg"></div>'; const p = a.firstChild, g = a.lastChild;
+  const say = () => { p.textContent = N[t] + ' (' + (t ? 'O' : 'X') + ')'; }; say();
+  b.forEach((_, i) => {
+    const c = document.createElement('button'); c.className = 'xc';
+    c.onclick = () => {
+      if (over || b[i]) return; b[i] = t ? 'O' : 'X'; c.textContent = b[i]; c.classList.add(t ? 'o' : 'x'); beep(500, .06);
+      if (L.some(l => l.every(k => b[k] === b[i]))) { over = true; p.textContent = N[t]; done(t); }
+      else if (b.every(Boolean)) { over = true; done(-1); }
+      else { t = 1 - t; say(); }
     };
-    b.onclick = () => {
-      if (st === 0) { st = 1; b.className = 'rbox wait'; b.textContent = 'انتظر...'; to = setTimeout(() => { st = 2; t0 = performance.now(); b.className = 'rbox go'; b.textContent = 'اضغط الآن!'; }, 1500 + Math.random() * 2500); }
-      else if (st === 1) { clearTimeout(to); r[t] = 9999; fin(); }
-      else if (st === 2) { r[t] = Math.round(performance.now() - t0); fin(); }
-    };
-  };
-  turn();
+    g.appendChild(c);
+  });
 }
-function guess(a, N, done) {
-  const n = 1 + Math.floor(Math.random() * 50); let t = 0, c = 0;
-  a.innerHTML = '<p class="hint"></p><input class="inp wide" type="number" min="1" max="50" inputmode="numeric"><button class="btn wide">خمّن</button><p class="hint"></p>';
-  const [p, i, b, h] = a.children;
-  const say = () => { p.textContent = 'خمّن رقماً من 1 إلى 50 — الدور: ' + N[t]; }; say();
+function tug(a, N, done) {
+  let pos = 0, fin = false;
+  a.innerHTML = '<div class="rope"><i></i></div><div class="trow"><button class="btn"></button><button class="btn"></button></div><p class="hint"></p>';
+  const m = a.firstChild.firstChild, [b0, b1] = a.children[1].children, p = a.lastChild;
+  b0.textContent = N[0]; b1.textContent = N[1]; p.textContent = 'اضغط زر فريقك بأسرع ما تقدر! أول من يسحب الحبل يفوز';
+  const mv = d => { if (fin) return; pos += d; m.style.left = (50 + pos * 4) + '%'; beep(300 + Math.abs(pos) * 25, .03); if (Math.abs(pos) >= 12) { fin = true; done(pos < 0 ? 0 : 1); } };
+  b0.onclick = () => mv(-1); b1.onclick = () => mv(1);
+}
+function duel(a, N, done) {
+  const sc = [0, 0]; let t = 0, rd = 0, ans = 0;
+  a.innerHTML = '<p class="hint"></p><h2 class="qd"></h2><input class="inp wide" type="number" inputmode="numeric"><button class="btn wide">تأكيد</button><p class="hint"></p>';
+  const [p, q, i, b, h] = a.children;
+  const next = () => {
+    if (rd >= 10) return done(win(sc[0], sc[1]));
+    const x = 2 + Math.floor(Math.random() * 11), y = 2 + Math.floor(Math.random() * 11), op = ['+', '−', '×'][Math.floor(Math.random() * 3)];
+    ans = op === '+' ? x + y : op === '−' ? x - y : x * y; q.textContent = x + ' ' + op + ' ' + y + ' = ?';
+    p.textContent = N[t] + ' (' + sc[0] + ' : ' + sc[1] + ')'; i.value = ''; i.focus();
+  };
   b.onclick = () => {
-    const v = +i.value; if (!v || v < 1 || v > 50) return showToast('اكتب رقماً من 1 إلى 50');
-    i.value = ''; c++;
-    if (v === n) { h.textContent = N[t] + ' خمّن الرقم ' + n + ' بعد ' + c + ' محاولات'; b.disabled = true; done(t); }
-    else { h.textContent = N[t] + ' خمّن ' + v + ': الرقم المطلوب ' + (v < n ? 'أكبر' : 'أصغر'); t = 1 - t; say(); }
+    if (i.value === '') return; const ok = +i.value === ans; if (ok) sc[t]++;
+    h.textContent = ok ? 'صح!' : 'غلط، الجواب ' + ans; beep(ok ? 780 : 220, .15); rd++; t = 1 - t;
+    setTimeout(() => { h.textContent = ''; next(); }, 800);
   };
+  next();
+}
+function scr(a, N, done) {
+  const w = sh(WORDS).slice(0, 6), sc = [0, 0]; let t = 0, k = 0;
+  a.innerHTML = '<p class="hint"></p><h2 class="qd" style="direction:rtl"></h2><input class="inp wide"><button class="btn wide">تأكيد</button><p class="hint"></p>';
+  const [p, q, i, b, h] = a.children;
+  const show = () => {
+    if (k >= w.length) return done(win(sc[0], sc[1]));
+    let s; do { s = sh([...w[k]]).join(''); } while (s === w[k]);
+    q.textContent = [...s].join(' '); p.textContent = N[t] + ': رتّب الحروف لتكوين كلمة (' + sc[0] + ' : ' + sc[1] + ')'; i.value = '';
+  };
+  b.onclick = () => {
+    const ok = i.value.trim() === w[k]; if (ok) sc[t]++;
+    h.textContent = ok ? 'صح!' : 'غلط، الكلمة ' + w[k]; beep(ok ? 780 : 220, .15); k++; t = 1 - t;
+    setTimeout(() => { h.textContent = ''; show(); }, 900);
+  };
+  show();
 }
 // ---- snow mode ----
-function wave(h, up) {
-  let d = 'M0 ' + h + 'V' + (h * .55);
-  for (let x = 0; x < 1200; x += 60) d += 'Q' + (x + 30) + ' ' + (h * (.1 + Math.random() * .35)) + ' ' + (x + 60) + ' ' + (h * (.5 + Math.random() * .15));
-  return '<svg viewBox="0 0 1200 ' + h + '" preserveAspectRatio="none"><path d="' + d + 'V' + h + 'Z" fill="#fff"/></svg>';
+function wave(h, col) {
+  let d = 'M0 ' + h + 'V' + (h * .5);
+  for (let x = 0; x < 1200; x += 50) d += 'Q' + (x + 25) + ' ' + (h * (.05 + Math.random() * .4)) + ' ' + (x + 50) + ' ' + (h * (.4 + Math.random() * .2));
+  return '<svg viewBox="0 0 1200 ' + h + '" preserveAspectRatio="none"><path d="' + d + 'V' + h + 'Z" fill="' + col + '"/></svg>';
 }
 function snowOn() {
   document.body.classList.add('snowy');
-  const R0 = document.documentElement, g = document.createElement('div'); g.id = 'snowGround'; g.innerHTML = wave(80); R0.appendChild(g);
-  const tp = document.createElement('div'); tp.id = 'snowTop'; tp.innerHTML = wave(40); R0.appendChild(tp);
+  const R0 = document.documentElement, g = document.createElement('div'); g.id = 'snowGround';
+  g.innerHTML = wave(80, '#bcd6f2') + wave(80, '#ffffff'); g.firstChild.style.transform = 'translateY(-9px)'; R0.appendChild(g);
+  const tp = document.createElement('div'); tp.id = 'snowTop'; tp.innerHTML = wave(40, '#ffffff'); R0.appendChild(tp);
   if (!S.anim) return;
   const c = document.createElement('canvas'); c.id = 'snowCv'; R0.appendChild(c);
-  const x = c.getContext('2d'); let W, H; const rs = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; rs(); addEventListener('resize', rs);
-  const F = Array.from({ length: 90 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 3, v: .5 + Math.random() * 1.2, d: Math.random() * 6 }));
+  const x = c.getContext('2d'); let W, H, t = 0;
+  const rs = () => { W = c.width = Math.min(innerWidth, S.phone ? 430 : innerWidth); H = c.height = innerHeight; }; rs(); addEventListener('resize', rs);
+  const F = Array.from({ length: 150 }, () => { const z = Math.random(); return { x: Math.random() * W, y: Math.random() * H, z, r: .8 + z * 3.2, v: .35 + z * 1.8, d: Math.random() * 6, a: .35 + z * .6 }; });
   (function f() {
-    x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.9)';
-    F.forEach(q => { q.y += q.v; q.d += .02; q.x += Math.sin(q.d) * .6; if (q.y > H) { q.y = -5; q.x = Math.random() * W; } x.beginPath(); x.arc(q.x, q.y, q.r, 0, 7); x.fill(); });
+    t++; const wind = Math.sin(t / 260) * .7 + .15, gh = g.offsetHeight * .85;
+    x.clearRect(0, 0, W, H);
+    F.forEach(q => {
+      q.y += q.v; q.d += .015 + q.z * .01; q.x += Math.sin(q.d) * (.3 + q.z * .5) + wind * (.4 + q.z);
+      if (q.y > H - gh + q.z * 10 || q.x > W + 10 || q.x < -10) { q.y = -8; q.x = Math.random() * W; }
+      const gr = x.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r);
+      gr.addColorStop(0, 'rgba(255,255,255,' + q.a + ')'); gr.addColorStop(.6, 'rgba(255,255,255,' + q.a * .7 + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = gr; x.beginPath(); x.arc(q.x, q.y, q.r, 0, 7); x.fill();
+    });
     requestAnimationFrame(f);
   })();
 }
 // ---- English UI (questions stay Arabic) ----
 const EN = {'سليني':'Saleny','تحدَّ أصدقاءك':'Challenge your friends','تنبيه هام':'Notice','حسناً، متابعة':'OK, continue','تسجيل الدخول':'Sign in','سجّل دخولك لحفظ اسمك والمنافسة بقوة':'Sign in to save your name and compete','العب كضيف':'Play as guest','تسجيل الدخول بواسطة Google':'Sign in with Google','إغلاق':'Close','الإعدادات':'Settings','الصوت':'Sound','مستوى الصوت':'Volume','وقت السؤال':'Question time','حجم الخط':'Font size','صغير':'Small','عادي':'Normal','كبير':'Large','الحركات والانتقالات':'Animations','منظور الجوال':'Phone view','وضع الثلج':'Snow mode','اللغة':'Language','حفظ':'Save','مسح السجل':'Clear history','15 ثانية':'15 seconds','30 ثانية':'30 seconds','45 ثانية':'45 seconds','60 ثانية':'60 seconds','زائر (تسجيل الدخول)':'Guest (sign in)','اختبر معلوماتك ونَافِس أصدقاءك':'Test your knowledge and beat your friends','ابدأ اللعبة':'Start game','الإدارة':'Admin','العمالقة':'Giants','الألعاب':'Games','البطولات':'Tournaments','السجل':'History','التحديات':'Challenges','13 قسم':'13 categories','أسئلة لكل المجالات':'Questions for every field','وسائل مساعدة':'Lifelines','الحفرة والفخ واتصال بصديق':'Pit, Trap, Call a friend','تطوير:':'Developed by:','كل فريق يختار 3 أقسام':'Each team picks 3 categories','اسم اللعبة':'Game name','الفريق الأول':'Team one','الفريق الثاني':'Team two','اسم الفريق':'Team name','اختر 3 وسائل مساعدة':'Pick 3 lifelines','ابدأ التحدي':'Start challenge','اختر سؤالاً. الدور بالتناوب بين الفريقين':'Pick a question. Teams take turns','أظهر الإجابة':'Show answer','ولا أحد':'Nobody','العب مرة ثانية':'Play again','غيّر الأقسام':'Change categories','الرئيسية':'Home','نقطة':'points','اختبار الذكاء':'IQ Test','الرياضة والكرة':'Sports','أفلام ومسلسلات':'Movies & Series','معلومات عامة':'General Knowledge','تكنولوجيا وبرمجة':'Tech & Coding','ألغاز وحزورات':'Riddles','جغرافيا':'Geography','إسلامي':'Islamic','تاريخ':'History','علوم':'Science','دول وعواصم':'Countries','حيوانات':'Animals','لغة عربية':'Arabic','جاوب جوابين':'Two Answers','اتصال بصديق':'Call a Friend','الحفرة':'The Pit','استريح':'Rest','الفخ':'The Trap','لوحة الأدمن':'Admin panel','ما في ألعاب مسجلة بعد':'No games yet','لعبة الذاكرة':'Memory','سباق الضغط':'Tap Race','أسرع ردّ فعل':'Reaction','خمّن الرقم':'Guess the Number','خمّن':'Guess','ابدأ':'Start','تعادل!':'Draw!','قريباً':'Coming soon','اختر 3 وسائل فقط':'Pick only 3 lifelines','كل فريق يختار 3 أقسام فقط':'3 categories per team only','تم حفظ الإعدادات':'Settings saved','تم مسح السجل':'History cleared','أهلاً بك!':'Welcome!','عادي ':'Normal','اضغط للبدء':'Tap to start','انتظر...':'Wait...','اضغط الآن!':'Tap now!','بدري!':'Too early!','الألعاب ':'Games','العربية':'العربية'};
+Object.assign(EN, {'ابدأ الألعاب':'Start games','كل فريق يختار 3 ألعاب':'Each team picks 3 games','كل فريق يختار 3 ألعاب فقط':'3 games per team only','تأكيد':'Confirm','ذاكرة الرموز':'Icon Memory','ذاكرة الأعلام':'Flag Memory','ذاكرة العواصم':'Capitals Memory','ذاكرة الحساب':'Math Memory','تسلسل الألوان':'Color Sequence','رتّب الأرقام':'Number Order','إكس أو':'Tic-Tac-Toe','شدّ الحبل':'Tug of War','أسرع حساب':'Quick Math','كلمات مبعثرة':'Scrambled Words'});
 const tt = a => EN[a] || a;
 const EXR = [[/^الدور على: (.*)$/, (m, a) => 'Turn: ' + a], [/^الفائز: (.*)$/, (m, a) => 'Winner: ' + a], [/^أعلى نتيجة: (\d+) — (.*)$/, (m, a, b) => 'Top score: ' + a + ' — ' + b], [/^(\d+) نقطة$/, (m, a) => a + ' pts'], [/^(.*) — (\d+) نقطة$/, (m, a, b) => tt(a) + ' — ' + b + ' pts'], [/^وسائل (.*): فعّلها قبل اختيار السؤال$/, (m, a) => a + "'s lifelines: activate before picking"], [/^(.*) أجاب صح$/, (m, a) => a + ' answered right'], [/^الزيارات: (\d+)$/, (m, a) => 'Visits: ' + a], [/^الفريق (الأول|الثاني)$/, (m, a) => 'Team ' + (a === 'الأول' ? 'one' : 'two')]];
 function trStr(v) {
