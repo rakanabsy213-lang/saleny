@@ -14,7 +14,6 @@ button{font-family:inherit}
 :focus-visible{outline:3px solid #fbcfe8;outline-offset:2px}
 button,.mc,.badge,.cat{cursor:pointer}
 button:disabled{cursor:not-allowed}
-.cat span,.bc h4,.tm small,.help button,.chips button{overflow-wrap:anywhere}
 .screen{display:none;min-height:100vh;width:100%;padding:24px 18px 40px;flex-direction:column;align-items:center}
 .screen.on{display:flex}
 #toast{position:fixed;top:-80px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;padding:12px 26px;border-radius:30px;font-size:17px;font-weight:700;box-shadow:0 10px 25px rgba(219,39,119,.4);z-index:30000;transition:top .4s;max-width:92vw;text-align:center}
@@ -57,15 +56,30 @@ button:disabled{cursor:not-allowed}
 .back{position:absolute;top:22px;right:22px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:17px}
 .screen h2.t{margin-top:56px;color:var(--soft);font-weight:900;font-size:25px;text-align:center}
 .hint{color:var(--mut);margin:6px 0 4px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:500px;margin:18px 0 22px}
-.cat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--tx);font-size:16px;font-weight:700;transition:.2s}
-.cat i{font-size:30px;color:var(--soft)}
-.cat.sel{background:linear-gradient(135deg,var(--pink),#be185d);border-color:#fbcfe8;box-shadow:0 0 20px rgba(244,114,182,.6)}
-.cat.sel i{color:#fff}
 .wide{max-width:500px}
-.cat.sel small{color:#fff}
-.cat small{font-size:13px;color:var(--mut);min-height:16px;font-weight:700}
-.cat.t1.sel{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+.qm svg{width:100%;height:100%}
+.ans .aimg{width:150px;height:100px;margin:10px auto 0}
+.ans .aimg svg{width:100%;height:100%}
+.qm{margin:0 auto 14px;width:100%;max-width:420px;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.25);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.qm img,.qm video,.qm iframe{width:100%;height:100%;object-fit:contain;border:0}
+.qm.art{aspect-ratio:auto;height:120px;background:none}
+.qm.art svg{height:100%;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.ans img{display:block;margin:10px auto 0;max-width:100%;max-height:180px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:100%;max-width:760px;margin:18px 0 22px}
+.cat{position:relative;overflow:hidden;aspect-ratio:3/4;border:3px solid transparent;border-radius:22px;padding:0;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.35);transition:transform .2s,border-color .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-3px)}
+.cat .art{position:absolute;inset:0 0 34% 0;display:flex;align-items:center;justify-content:center;padding:14px}
+.cat .art svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.cat .nm{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 12px;background:linear-gradient(transparent,rgba(15,5,29,.92));font-size:17px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+.cat .tag{display:none;position:absolute;top:8px;right:8px;max-width:calc(100% - 16px);padding:3px 10px;border-radius:20px;font-style:normal;font-size:13px;font-weight:900;background:var(--pink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat.sel{border-color:#fbcfe8;box-shadow:0 0 0 3px rgba(244,114,182,.35),0 10px 24px rgba(219,39,119,.5);transform:scale(1.03)}
+.cat.sel .tag{display:block}
+.cat.t1.sel{border-color:#c4b5fd;box-shadow:0 0 0 3px rgba(167,139,250,.35),0 10px 24px rgba(124,58,237,.55)}
+.cat.t1 .tag{background:#7c3aed}
+.bc h4,.tm small,.help button,.chips button{overflow-wrap:anywhere}
+.bc h4 .mini{display:block;width:46px;height:46px;margin:0 auto 6px}
+.bc h4 .mini svg{width:100%;height:100%}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:500px;margin-bottom:14px}
 .chips button{flex:1 1 40%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-family:inherit;font-weight:700;cursor:pointer}
 .chips button.on{background:linear-gradient(135deg,var(--pink),#9333ea);border-color:#fbcfe8}
@@ -174,7 +188,7 @@ button:disabled{cursor:not-allowed}
 
 <div id="qScreen" class="screen">
 <p class="hint" style="margin-top:20px;font-weight:700" id="qWho"></p>
-<div class="qbox"><div class="qcat"><span id="qCat"></span> — <i class="fa-solid fa-stopwatch"></i> <b id="qT">30</b></div><div id="qTxt"></div><div class="ans" id="qAns"></div></div>
+<div class="qbox"><div class="qcat"><span id="qCat"></span> — <i class="fa-solid fa-stopwatch"></i> <b id="qT">30</b></div><div id="qMedia"></div><div id="qTxt"></div><div class="ans" id="qAns"></div></div>
 <div class="help"><button id="l0" onclick="life(0)"></button><button id="l1" onclick="life(1)"></button><button id="l2" onclick="life(2)"></button><button id="l3" onclick="life(3)"></button></div>
 <button class="btn wide" id="showA" onclick="reveal()" style="margin-top:16px">أظهر الإجابة</button>
 <div id="judge" class="help" style="display:none;margin-top:16px"><button id="j0" onclick="judge(0)"></button><button id="j1" onclick="judge(1)"></button><button onclick="judge(-1)">ولا أحد</button></div>
@@ -286,6 +300,8 @@ const $ = id => document.getElementById(id);
 const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // كل سؤال: [السؤال، الإجابة الصحيحة، خطأ، خطأ، خطأ]
+// لإضافة صورة أو فيديو لأي سؤال: أضف في آخر سطر السؤال كائناً مثل
+// {img:"img/cairo.jpg"} صورة مع السؤال، {vid:"https://youtu.be/XXXXXXXXXXX"} فيديو، {aimg:"img/a.jpg"} صورة تظهر مع الإجابة
 const CATS = [
 ["اختبار الذكاء", "brain", [
 ["ما العدد التالي: 2، 4، 8، 16، ؟", "32", "30", "24", "34"],
@@ -333,6 +349,9 @@ const CATS = [
 
 const EX=[["ما العدد التالي: 1، 4، 9، 16، ؟","25"],["من هو الهداف التاريخي لكأس العالم؟","ميروسلاف كلوزه"],["من الممثل الذي جسّد الجوكر في فيلم الفارس الأسود؟","هيث ليدجر"],["ما أصغر دولة في العالم مساحةً؟","الفاتيكان"],["في أي سنة أُطلق أول آيفون؟","2007"],["ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟","الصدى"],["ما عاصمة أستراليا؟","كانبرا"]];
 EX.forEach((x,i)=>CATS[i][2].push(x));
+const IMG = {"egypt": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 150 100\"><rect y=\"0.0\" width=\"150\" height=\"34\" fill=\"#ce1126\"/><rect y=\"33.3\" width=\"150\" height=\"34\" fill=\"#fff\"/><rect y=\"66.6\" width=\"150\" height=\"34\" fill=\"#000\"/><g fill=\"#c09300\"><path d=\"M75 34l-7 9-10-2 6 9h22l6-9-10 2z\"/><rect x=\"70\" y=\"53\" width=\"10\" height=\"11\" rx=\"2\"/></g><rect width=\"150\" height=\"100\" fill=\"none\" stroke=\"#ddd\"/></svg>", "jordan": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 150 100\"><rect y=\"0.0\" width=\"150\" height=\"34\" fill=\"#000\"/><rect y=\"33.3\" width=\"150\" height=\"34\" fill=\"#fff\"/><rect y=\"66.6\" width=\"150\" height=\"34\" fill=\"#007a3d\"/><path d=\"M0 0l65 50L0 100z\" fill=\"#ce1126\"/><path d=\"M22 41l2.4 6 6.4.4-5 4 1.8 6.2-5.6-3.6-5.6 3.6 1.8-6.2-5-4 6.4-.4z\" fill=\"#fff\"/><rect width=\"150\" height=\"100\" fill=\"none\" stroke=\"#ddd\"/></svg>", "japan": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 150 100\"><rect width=\"150\" height=\"100\" fill=\"#fff\" stroke=\"#ddd\"/><circle cx=\"75\" cy=\"50\" r=\"30\" fill=\"#bc002d\"/></svg>", "brazil": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 150 100\"><rect width=\"150\" height=\"100\" fill=\"#009c3b\"/><path d=\"M75 10L140 50 75 90 10 50z\" fill=\"#ffdf00\"/><circle cx=\"75\" cy=\"50\" r=\"22\" fill=\"#002776\"/><path d=\"M54 46c14-4 30-1 42 8\" stroke=\"#fff\" stroke-width=\"4\" fill=\"none\"/></svg>", "qatar": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 150 100\"><rect width=\"150\" height=\"100\" fill=\"#8a1538\"/><path d=\"M0 0H45l-14 5.55l14 5.55l-14 5.55l14 5.55l-14 5.55l14 5.55l-14 5.55l14 5.55l-14 5.55l14 5.55l-14 5.55l14 5.55l-14 5.55l14 5.55l-14 5.55l14 5.55l-14 5.55l14 5.55H0z\" fill=\"#fff\"/></svg>", "argentina": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 150 100\"><rect width=\"150\" height=\"100\" fill=\"#74acdf\"/><rect y=\"33.3\" width=\"150\" height=\"33.4\" fill=\"#fff\"/><circle cx=\"75\" cy=\"50\" r=\"8\" fill=\"#f6b40e\"/></svg>", "russia": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 150 100\"><rect y=\"0.0\" width=\"150\" height=\"34\" fill=\"#fff\"/><rect y=\"33.3\" width=\"150\" height=\"34\" fill=\"#0039a6\"/><rect y=\"66.6\" width=\"150\" height=\"34\" fill=\"#d52b1e\"/><rect width=\"150\" height=\"100\" fill=\"none\" stroke=\"#ddd\"/></svg>", "jupiter": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 100 100\"><defs><clipPath id=\"j\"><circle cx=\"50\" cy=\"50\" r=\"38\"/></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#d6a574\"/><g clip-path=\"url(#j)\"><rect y=\"28\" width=\"100\" height=\"8\" fill=\"#b9825a\"/><rect y=\"44\" width=\"100\" height=\"10\" fill=\"#e8c9a0\"/><rect y=\"62\" width=\"100\" height=\"8\" fill=\"#b9825a\"/></g><ellipse cx=\"62\" cy=\"58\" rx=\"9\" ry=\"5\" fill=\"#a0522d\"/></svg>", "everest": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 100 100\"><path d=\"M5 85L38 30l12 18 14-30 31 67z\" fill=\"#64748b\"/><path d=\"M64 18l-9 17 6-3 4 5 4-5 6 3zM38 30l-8 14 5-3 4 4 5-5z\" fill=\"#fff\"/><rect y=\"85\" width=\"100\" height=\"6\" fill=\"#334155\"/></svg>", "comb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 100 100\"><g fill=\"#f472b6\"><rect x=\"10\" y=\"30\" width=\"80\" height=\"16\" rx=\"6\"/><rect x=\"14\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"22\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"30\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"38\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"46\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"54\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"62\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"70\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"78\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/><rect x=\"86\" y=\"46\" width=\"5\" height=\"32\" rx=\"2\"/></g></svg>", "pen": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 100 100\"><g transform=\"rotate(-40 50 50)\"><rect x=\"42\" y=\"10\" width=\"16\" height=\"62\" rx=\"3\" fill=\"#3b82f6\"/><rect x=\"42\" y=\"10\" width=\"16\" height=\"10\" rx=\"3\" fill=\"#ef4444\"/><path d=\"M42 72h16l-8 18z\" fill=\"#fde68a\"/><path d=\"M47 82h6l-3 8z\" fill=\"#1f2937\"/></g></svg>", "cloud": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 100 100\"><path d=\"M28 68c-12 0-18-8-18-16s7-15 16-14c3-12 14-18 26-14 9 3 14 10 15 17 10-1 18 6 18 14s-7 13-15 13z\" fill=\"#e0f2fe\"/><path d=\"M34 78l-3 8M52 78l-3 8M70 78l-3 8\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>", "hourglass": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 100 100\"><path d=\"M28 12h44M28 88h44\" stroke=\"#e5e7eb\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M32 12c0 22 18 30 18 38s-18 16-18 38h36c0-22-18-30-18-38s18-16 18-38z\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"4\"/><path d=\"M38 18h24c-2 12-12 20-12 28 0-8-10-16-12-28zM36 84c4-12 14-16 14-22 0 6 10 10 14 22z\" fill=\"#fbbf24\"/></svg>", "bottle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 0 0 100 100\"><path d=\"M42 14h16v10l-3 6v2c10 6 16 14 16 26v26c0 6-4 10-10 10H39c-6 0-10-4-10-10V58c0-12 6-20 16-26v-2l-3-6z\" fill=\"#34d399\"/><rect x=\"42\" y=\"8\" width=\"16\" height=\"8\" rx=\"2\" fill=\"#92400e\"/><rect x=\"34\" y=\"54\" width=\"32\" height=\"22\" rx=\"3\" fill=\"#fff\" opacity=\".85\"/></svg>"};
+const IMGQ = {"ما عاصمة مصر؟": ["egypt", "art"], "ما عاصمة الأردن؟": ["jordan", "art"], "ما عاصمة اليابان؟": ["japan", "art"], "في أي قارة تقع البرازيل؟": ["brazil", "art"], "أي دولة استضافت كأس العالم 2022؟": ["qatar", "aart"], "من فاز بكأس العالم 2022؟": ["argentina", "aart"], "ما أكبر دولة في العالم مساحةً؟": ["russia", "aart"], "ما أكبر كوكب في المجموعة الشمسية؟": ["jupiter", "aart"], "ما أعلى قمة جبلية في العالم؟": ["everest", "aart"], "شيء له أسنان ولا يعض، ما هو؟": ["comb", "aart"], "ما الشيء الذي يكتب ولا يقرأ؟": ["pen", "aart"], "يمشي بلا أرجل ويبكي بلا عيون، ما هو؟": ["cloud", "aart"], "ما الشيء الذي كلما زاد نقص؟": ["hourglass", "aart"], "له رقبة وليس له رأس، ما هو؟": ["bottle", "aart"]};
+CATS.forEach(c => c[2].forEach(x => { const v = IMGQ[x[0]]; if (v && typeof x[x.length - 1] !== "object") x.push({ [v[1]]: v[0] }); }));
 function showToast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800); }
 function soon() { click(); showToast('قريباً'); }
 function beep(f, d = .15) {
@@ -363,6 +382,16 @@ function saveSettings() { vol = parseFloat($('vol').value); $('settingsModal').c
 
 const LV = [200, 200, 400, 400, 600, 600];
 const pr = (a, b) => Math.random() < .5 ? [a, b] : [b, a];
+const ART = [
+`<svg viewBox="0 0 100 100"><path d="M50 10C32 10 20 23 20 39c0 11 6 17 11 23 3 4 4 7 4 11h30c0-4 1-7 4-11 5-6 11-12 11-23 0-16-12-29-30-29z" fill="#fde047"/><rect x="35" y="76" width="30" height="7" rx="3" fill="#e5e7eb"/><rect x="39" y="85" width="22" height="7" rx="3" fill="#9ca3af"/><path d="M44 62V45l6 6 6-6v17" fill="none" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/><path d="M50 30l15 11-6 17H41l-6-17z" fill="#1f2937"/><path d="M50 30V12M65 41l18-6M59 58l10 15M41 58L31 73M35 41l-18-6" stroke="#1f2937" stroke-width="3" fill="none"/><circle cx="50" cy="50" r="40" fill="none" stroke="#1f2937" stroke-width="3"/></svg>`,
+`<svg viewBox="0 0 100 100"><rect x="14" y="36" width="72" height="50" rx="6" fill="#1f2937"/><path d="M14 22l66-10 4 18-66 10z" fill="#f3f4f6"/><path d="M26 20l8 14M44 17l8 14M62 14l8 14" stroke="#1f2937" stroke-width="6"/><path d="M42 50v22l20-11z" fill="#fbbf24"/></svg>`,
+`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/><path d="M36 38c0-9 6-15 15-15s15 6 15 14c0 9-9 11-13 16-2 2-2 4-2 7" fill="none" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/><circle cx="51" cy="77" r="5.5" fill="#1d4ed8"/></svg>`,
+`<svg viewBox="0 0 100 100"><rect x="18" y="22" width="64" height="44" rx="5" fill="#0f172a" stroke="#e5e7eb" stroke-width="4"/><path d="M42 36L32 44l10 8M58 36l10 8-10 8M54 33l-8 22" stroke="#22d3ee" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 72h84l-6 8H14z" fill="#e5e7eb"/></svg>`,
+`<svg viewBox="0 0 100 100"><rect x="16" y="16" width="68" height="68" rx="14" fill="#fff" transform="rotate(-10 50 50)"/><g transform="rotate(-10 50 50)" fill="#7e22ce"><circle cx="34" cy="34" r="6"/><circle cx="66" cy="34" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="34" cy="66" r="6"/><circle cx="66" cy="66" r="6"/></g></svg>`,
+`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#38bdf8"/><path d="M28 30c8-6 16-4 18 2s-6 8-4 14-12 6-14-2-6-9 0-14zM58 52c8-2 14 2 16 10s-6 14-12 12-8-8-6-14 0-6 2-8z" fill="#22c55e"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="3"/></svg>`
+];
+const ART_C = [['#f59e0b','#92400e'],['#22c55e','#14532d'],['#ef4444','#7f1d1d'],['#3b82f6','#1e3a8a'],['#06b6d4','#164e63'],['#a855f7','#4c1d95'],['#14b8a6','#134e4a']];
 const own = new Map(), pick = [new Set([0, 1, 2]), new Set([0, 1, 2])];
 const LF = ['×2 دبل نقاط', 'اتصال بصديق', 'حفرة', 'جاوب جوابين'];
 const nm = i => $('tn' + i).value.trim() || (i ? 'الفريق الثاني' : 'الفريق الأول');
@@ -372,7 +401,8 @@ function startCats() {
   const g = $('catGrid'); g.innerHTML = '';
   CATS.forEach((c, i) => {
     const b = document.createElement('button'); b.className = 'cat';
-    b.innerHTML = '<i class="fa-solid fa-' + c[1] + '"></i><span>' + c[0] + '</span><small></small>';
+    b.style.setProperty('--c1', ART_C[i][0]); b.style.setProperty('--c2', ART_C[i][1]);
+    b.innerHTML = '<div class="art">' + ART[i] + '</div><span class="nm">' + c[0] + '</span><em class="tag"></em>';
     b.onclick = () => {
       click();
       if (own.has(i)) own.delete(i);
@@ -392,7 +422,7 @@ function startCats() {
   show('catScreen'); upd();
 }
 function upd() {
-  document.querySelectorAll('#catGrid .cat').forEach((b, i) => { const t = own.get(i); b.classList.toggle('sel', t !== undefined); b.classList.toggle('t1', t === 1); b.querySelector('small').textContent = t === undefined ? '' : nm(t); });
+  document.querySelectorAll('#catGrid .cat').forEach((b, i) => { const t = own.get(i); b.classList.toggle('sel', t !== undefined); b.classList.toggle('t1', t === 1); b.querySelector('.tag').textContent = t === undefined ? '' : nm(t); b.setAttribute('aria-pressed', t !== undefined); });
   [0, 1].forEach(t => document.querySelectorAll('#lp' + t + ' button').forEach((b, k) => b.classList.toggle('on', pick[t].has(k))));
   $('catCount').textContent = nm(0) + ': ' + cnt(0) + '/3 — ' + nm(1) + ': ' + cnt(1) + '/3';
   $('goBtn').disabled = cnt(0) < 3 || cnt(1) < 3 || pick[0].size < 3 || pick[1].size < 3;
@@ -400,15 +430,15 @@ function upd() {
 function startGame() {
   G = {
     n: [nm(0), nm(1)], s: [0, 0], turn: 0, pick: pick.map(x => new Set(x)), life: [[1, 1, 1, 1], [1, 1, 1, 1]],
-    cats: [...own].sort((a, b) => a[0] - b[0]).map(([i, o]) => { const q = CATS[i][2]; return { i, o, t: [...pr(q[0], q[1]), ...pr(q[2], q[3]), ...pr(q[4], q[5])].map((x, k) => ({ q: x[0], a: x[1], p: LV[k], d: 0 })) }; })
+    cats: [...own].sort((a, b) => a[0] - b[0]).map(([i, o]) => { const q = CATS[i][2]; return { i, o, t: [...pr(q[0], q[1]), ...pr(q[2], q[3]), ...pr(q[4], q[5])].map((x, k) => ({ q: x[0], a: x[1], m: typeof x[x.length - 1] === 'object' ? x[x.length - 1] : null, p: LV[k], d: 0 })) }; })
   };
   G.left = 36; board();
 }
 function board() {
-  const bd = $('board'); bd.innerHTML = '';
+  const bd = $('board'); bd.innerHTML = ''; $('qMedia').textContent = '';
   G.cats.forEach(c => {
     const d = document.createElement('div'); d.className = 'bc' + (c.o ? ' b1' : '');
-    d.innerHTML = '<h4><i class="fa-solid fa-' + CATS[c.i][1] + '"></i>' + CATS[c.i][0] + '<small></small></h4>';
+    d.innerHTML = '<h4><span class="mini">' + ART[c.i] + '</span>' + CATS[c.i][0] + '<small></small></h4>';
     d.querySelector('small').textContent = G.n[c.o];
     const g = document.createElement('div'); g.className = 'tl';
     c.t.forEach(q => { const b = document.createElement('button'); b.textContent = q.p; b.disabled = !!q.d; b.onclick = () => openQ(c, q); g.appendChild(b); });
@@ -417,11 +447,27 @@ function board() {
   [0, 1].forEach(i => { $('n' + i).textContent = G.n[i]; $('s' + i).textContent = G.s[i]; $('t' + i).classList.toggle('act', i === G.turn); });
   show('boardScreen');
 }
+const okUrl = u => typeof u === 'string' && /^(https?:\/\/\S+|[\w./-]+)$/i.test(u);
+function media(m, c) {
+  const box = document.createElement('div'); box.className = 'qm';
+  const art = () => { box.className = 'qm art'; box.innerHTML = ART[c.i]; };
+  if (m && okUrl(m.vid)) {
+    const y = m.vid.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+    let el;
+    if (y) { el = document.createElement('iframe'); el.src = 'https://www.youtube.com/embed/' + y[1]; el.allow = 'encrypted-media; picture-in-picture'; el.allowFullscreen = true; el.title = 'فيديو السؤال'; }
+    else { el = document.createElement('video'); el.src = m.vid; el.controls = true; el.playsInline = true; el.onerror = art; }
+    box.appendChild(el);
+  } else if (m && m.art && IMG[m.art]) { box.innerHTML = IMG[m.art];
+  } else if (m && okUrl(m.img)) {
+    const el = document.createElement('img'); el.src = m.img; el.alt = ''; el.onerror = art; box.appendChild(el);
+  } else art();
+  return box;
+}
 function openQ(c, q) {
   G.q = q; G.x = 1; G.pit = 0; G.ans = 0;
   $('qCat').textContent = CATS[c.i][0] + ' — ' + q.p + ' نقطة';
   $('qWho').textContent = 'الدور على: ' + G.n[G.turn];
-  $('qTxt').textContent = q.q; $('qAns').textContent = ''; $('qAns').style.display = 'none';
+  $('qTxt').textContent = q.q; $('qMedia').replaceChildren(media(q.m, c)); $('qAns').textContent = ''; $('qAns').style.display = 'none';
   $('showA').style.display = ''; $('judge').style.display = 'none';
   $('j0').textContent = G.n[0] + ' أجاب صح'; $('j1').textContent = G.n[1] + ' أجاب صح';
   lifes(); clock(30); show('qScreen');
@@ -448,6 +494,9 @@ function life(k) {
 function reveal() {
   click(); G.ans = 1; clearInterval(G.tm);
   $('qAns').textContent = G.q.a; $('qAns').style.display = 'block';
+  const am = G.q.m;
+  if (am && am.aart && IMG[am.aart]) { const d = document.createElement('div'); d.className = 'aimg'; d.innerHTML = IMG[am.aart]; $('qAns').appendChild(d); }
+  if (am && okUrl(am.aimg)) { const im = document.createElement('img'); im.src = am.aimg; im.alt = ''; $('qAns').appendChild(im); }
   $('showA').style.display = 'none'; $('judge').style.display = 'flex';
   $('j' + G.turn).disabled = false; $('j' + (1 - G.turn)).disabled = !!G.pit;
   lifes();
