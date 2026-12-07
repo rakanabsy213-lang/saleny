@@ -335,6 +335,7 @@ body.phoneL .qbox{font-size:19px;padding:14px}body.phoneL .qm{max-width:260px}bo
 <div id="themeModal" class="modal"><div class="box" style="max-height:90vh;overflow:auto;text-align:right">
 <h2 style="text-align:center">الثيمات والألوان</h2>
 <p style="text-align:center">رصيدك: <b id="thPts">0</b> نقطة</p>
+<div class="set"><input id="codeIn" class="inp" style="margin:0;flex:1" placeholder="أدخل الكود" autocomplete="off" onkeydown="if(event.key==='Enter')redeem()"><button class="btn" style="width:auto;margin:0;padding:10px 20px" onclick="redeem()">تفعيل</button></div>
 <div id="thList"></div>
 <div class="set"><label for="cAcc">لون التمييز</label><input type="color" id="cAcc" value="#db2777"></div>
 <div class="set"><label for="cBg">لون الخلفية</label><input type="color" id="cBg" value="#1a0b2e"></div>
@@ -1030,6 +1031,20 @@ function openThemes() {
 }
 function closeThemes() { click(); $('themeModal').classList.remove('on'); }
 function resetColors() { S.cAcc = ''; S.cBg = ''; saveS(); applyTheme(); openThemes(); }
+// ---- أكواد النقاط ----
+// لإضافة كود جديد: أضف سطراً هنا بالشكل  'الكود': عدد_النقاط  (كل كود يُستخدم مرة واحدة لكل جهاز)
+const CODES = {
+  'm__7_d_10': 10000
+};
+function redeem() {
+  const c = $('codeIn').value.trim().toLowerCase(); if (!c) return showToast('اكتب الكود أولاً');
+  const key = Object.keys(CODES).find(k => k.toLowerCase() === c);
+  if (!key) return showToast('كود غير صحيح');
+  let used = []; try { used = JSON.parse(localStorage.getItem('saleny_codes') || '[]'); } catch (e) {}
+  if (used.includes(key)) return showToast('تم استخدام هذا الكود من قبل');
+  used.push(key); try { localStorage.setItem('saleny_codes', JSON.stringify(used)); } catch (e) {}
+  addPts(CODES[key]); $('codeIn').value = ''; celebrate('+' + CODES[key] + ' نقطة'); openThemes();
+}
 // ---- adaptive difficulty (last 5 questions) ----
 function adapt(c, q) {
   if (!S.adaptive || G.hist.length < 2) return 0;
@@ -1214,7 +1229,7 @@ function snowOn() {
 // ---- English UI (questions stay Arabic) ----
 const EN = {'سليني':'Saleny','تحدَّ أصدقاءك':'Challenge your friends','تنبيه هام':'Notice','حسناً، متابعة':'OK, continue','تسجيل الدخول':'Sign in','سجّل دخولك لحفظ اسمك والمنافسة بقوة':'Sign in to save your name and compete','العب كضيف':'Play as guest','تسجيل الدخول بواسطة Google':'Sign in with Google','إغلاق':'Close','الإعدادات':'Settings','الصوت':'Sound','مستوى الصوت':'Volume','وقت السؤال':'Question time','حجم الخط':'Font size','صغير':'Small','عادي':'Normal','كبير':'Large','الحركات والانتقالات':'Animations','منظور الجوال':'Phone view','وضع الثلج':'Snow mode','اللغة':'Language','حفظ':'Save','مسح السجل':'Clear history','15 ثانية':'15 seconds','30 ثانية':'30 seconds','45 ثانية':'45 seconds','60 ثانية':'60 seconds','زائر (تسجيل الدخول)':'Guest (sign in)','اختبر معلوماتك ونَافِس أصدقاءك':'Test your knowledge and beat your friends','ابدأ اللعبة':'Start game','الإدارة':'Admin','العمالقة':'Giants','الألعاب':'Games','البطولات':'Tournaments','السجل':'History','التحديات':'Challenges','13 قسم':'13 categories','أسئلة لكل المجالات':'Questions for every field','وسائل مساعدة':'Lifelines','الحفرة والفخ واتصال بصديق':'Pit, Trap, Call a friend','تطوير:':'Developed by:','كل فريق يختار 3 أقسام':'Each team picks 3 categories','اسم اللعبة':'Game name','الفريق الأول':'Team one','الفريق الثاني':'Team two','اسم الفريق':'Team name','اختر 3 وسائل مساعدة':'Pick 3 lifelines','ابدأ التحدي':'Start challenge','اختر سؤالاً. الدور بالتناوب بين الفريقين':'Pick a question. Teams take turns','أظهر الإجابة':'Show answer','ولا أحد':'Nobody','العب مرة ثانية':'Play again','غيّر الأقسام':'Change categories','الرئيسية':'Home','نقطة':'points','اختبار الذكاء':'IQ Test','الرياضة والكرة':'Sports','أفلام ومسلسلات':'Movies & Series','معلومات عامة':'General Knowledge','تكنولوجيا وبرمجة':'Tech & Coding','ألغاز وحزورات':'Riddles','جغرافيا':'Geography','إسلامي':'Islamic','تاريخ':'History','علوم':'Science','دول وعواصم':'Countries','حيوانات':'Animals','لغة عربية':'Arabic','جاوب جوابين':'Two Answers','اتصال بصديق':'Call a Friend','الحفرة':'The Pit','استريح':'Rest','الفخ':'The Trap','لوحة الأدمن':'Admin panel','ما في ألعاب مسجلة بعد':'No games yet','لعبة الذاكرة':'Memory','سباق الضغط':'Tap Race','أسرع ردّ فعل':'Reaction','خمّن الرقم':'Guess the Number','خمّن':'Guess','ابدأ':'Start','تعادل!':'Draw!','قريباً':'Coming soon','اختر 3 وسائل فقط':'Pick only 3 lifelines','كل فريق يختار 3 أقسام فقط':'3 categories per team only','تم حفظ الإعدادات':'Settings saved','تم مسح السجل':'History cleared','أهلاً بك!':'Welcome!','عادي ':'Normal','اضغط للبدء':'Tap to start','انتظر...':'Wait...','اضغط الآن!':'Tap now!','بدري!':'Too early!','الألعاب ':'Games','العربية':'العربية'};
 Object.assign(EN, {'ابدأ الألعاب':'Start games','كل فريق يختار 3 ألعاب':'Each team picks 3 games','كل فريق يختار 3 ألعاب فقط':'3 games per team only','تأكيد':'Confirm','ذاكرة الرموز':'Icon Memory','ذاكرة الأعلام':'Flag Memory','ذاكرة العواصم':'Capitals Memory','ذاكرة الحساب':'Math Memory','تسلسل الألوان':'Color Sequence','رتّب الأرقام':'Number Order','إكس أو':'Tic-Tac-Toe','شدّ الحبل':'Tug of War','أسرع حساب':'Quick Math','كلمات مبعثرة':'Scrambled Words'});
-Object.assign(EN, {'من يعرفني؟':'Who knows me?','الثيمات والألوان':'Themes & colors','رصيدك:':'Balance:','لون التمييز':'Accent color','لون الخلفية':'Background color','إعادة الألوان الافتراضية':'Reset colors','الصعوبة التلقائية':'Adaptive difficulty','إيقاف':'Off','عمودي':'Portrait','أفقي':'Landscape','مُفعّل':'Active','مفتوح':'Unlocked','تحديد الدخيل':'Odd One Out','عدسة التكبير':'Zoom Lens','تطابق سريع':'Quick Match','أقرب تخمين':'Closest Guess','مستوى أصعب':'Harder level','مستوى أهدأ':'Easier level','مستوى عادي':'Normal level'});
+Object.assign(EN, {'من يعرفني؟':'Who knows me?','الثيمات والألوان':'Themes & colors','رصيدك:':'Balance:','لون التمييز':'Accent color','لون الخلفية':'Background color','إعادة الألوان الافتراضية':'Reset colors','الصعوبة التلقائية':'Adaptive difficulty','إيقاف':'Off','عمودي':'Portrait','أفقي':'Landscape','مُفعّل':'Active','مفتوح':'Unlocked','تحديد الدخيل':'Odd One Out','عدسة التكبير':'Zoom Lens','تطابق سريع':'Quick Match','أقرب تخمين':'Closest Guess','مستوى أصعب':'Harder level','مستوى أهدأ':'Easier level','مستوى عادي':'Normal level','أدخل الكود':'Enter code','تفعيل':'Redeem','كود غير صحيح':'Invalid code','تم استخدام هذا الكود من قبل':'Code already used','اكتب الكود أولاً':'Enter a code first'});
 const tt = a => EN[a] || a;
 const EXR = [[/^الدور على: (.*)$/, (m, a) => 'Turn: ' + a], [/^الفائز: (.*)$/, (m, a) => 'Winner: ' + a], [/^أعلى نتيجة: (\d+) — (.*)$/, (m, a, b) => 'Top score: ' + a + ' — ' + b], [/^(\d+) نقطة$/, (m, a) => a + ' pts'], [/^(.*) — (\d+) نقطة$/, (m, a, b) => tt(a) + ' — ' + b + ' pts'], [/^وسائل (.*): فعّلها قبل اختيار السؤال$/, (m, a) => a + "'s lifelines: activate before picking"], [/^(.*) أجاب صح$/, (m, a) => a + ' answered right'], [/^الزيارات: (\d+)$/, (m, a) => 'Visits: ' + a], [/^الفريق (الأول|الثاني)$/, (m, a) => 'Team ' + (a === 'الأول' ? 'one' : 'two')]];
 function trStr(v) {
