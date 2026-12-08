@@ -171,8 +171,8 @@ body.phone{max-width:430px;margin:0 auto;box-shadow:0 0 0 2px var(--line),0 0 80
 body.phone .screen{padding-left:12px;padding-right:12px}
 body.phone .grid,body.phone .board,body.phone .gcards{grid-template-columns:repeat(2,1fr)}
 body.phone .lg{grid-template-columns:repeat(3,1fr)}
-#snowGround{position:fixed;left:0;right:0;bottom:0;height:96px;z-index:14999;pointer-events:none;animation:pile 80s linear forwards}
-@keyframes pile{from{height:96px}to{height:180px}}
+#snowGround{position:fixed;left:0;right:0;bottom:0;height:0;z-index:14999;pointer-events:none;animation:pile 90s linear forwards}
+@keyframes pile{0%{height:0}12%{height:96px}100%{height:180px}}
 #snowGround svg,#snowTop svg{width:100%;height:100%;display:block;filter:drop-shadow(0 -2px 4px rgba(0,0,0,.25))}
 #snowTop{position:fixed;top:0;left:0;right:0;height:16px;z-index:14999;pointer-events:none;transform:scaleY(-1)}
 #snowCv{position:fixed;inset:0;z-index:14998;pointer-events:none}
@@ -180,13 +180,13 @@ body.snowy::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:
 .snowy .mc,.snowy .bc,.snowy .tm,.snowy .tp,.snowy .box,.snowy .hi,.snowy .gc{position:relative}
 body.snowy{--cap0:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2058%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23eef5fd%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239dbde3%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2056%20Q11.0%2035.1%2022.0%2047.9%20Q40.0%2014.1%2058.0%2043.9%20Q76.0%205.9%2094.0%2045.9%20Q108.0%2018.3%20122.0%2042.1%20Q140.0%2014.9%20158.0%2045.5%20Q172.0%2032.7%20186.0%2050.3%20Q193.0%2047.8%20200.0%2056.0%20L200%2056Z%22%20transform%3D%22translate%280%202.5%29%22%20fill%3D%22%23000%22%20fill-opacity%3D%22.32%22%2F%3E%3Cpath%20d%3D%22M0%2056%20Q11.0%2035.1%2022.0%2047.9%20Q40.0%2014.1%2058.0%2043.9%20Q76.0%205.9%2094.0%2045.9%20Q108.0%2018.3%20122.0%2042.1%20Q140.0%2014.9%20158.0%2045.5%20Q172.0%2032.7%20186.0%2050.3%20Q193.0%2047.8%20200.0%2056.0%20L200%2056Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cellipse%20cx%3D%22153%22%20cy%3D%2246%22%20rx%3D%228%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2242%22%20rx%3D%2217%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2244%22%20rx%3D%228%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2288%22%20cy%3D%2247%22%20rx%3D%2217%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%22119%22%20cy%3D%2251%22%20rx%3D%2214%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Ccircle%20cx%3D%22113%22%20cy%3D%2240%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2226%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%2225%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2226%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%2228%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2243%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22123%22%20cy%3D%2242%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2289%22%20cy%3D%2235%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22141%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%2233%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");--cap1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2058%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23eef5fd%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239dbde3%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2056%20Q14.0%2026.6%2028.0%2045.0%20Q39.0%2020.1%2050.0%2047.3%20Q64.0%201.4%2078.0%2041.8%20Q89.0%2015.3%20100.0%2045.7%20Q111.0%2012.3%20122.0%2044.5%20Q133.0%2021.7%20144.0%2041.6%20Q155.0%2022.2%20166.0%2045.6%20Q177.0%2038.4%20188.0%2050.2%20Q194.0%2047.9%20200.0%2056.0%20L200%2056Z%22%20transform%3D%22translate%280%202.5%29%22%20fill%3D%22%23000%22%20fill-opacity%3D%22.32%22%2F%3E%3Cpath%20d%3D%22M0%2056%20Q14.0%2026.6%2028.0%2045.0%20Q39.0%2020.1%2050.0%2047.3%20Q64.0%201.4%2078.0%2041.8%20Q89.0%2015.3%20100.0%2045.7%20Q111.0%2012.3%20122.0%2044.5%20Q133.0%2021.7%20144.0%2041.6%20Q155.0%2022.2%20166.0%2045.6%20Q177.0%2038.4%20188.0%2050.2%20Q194.0%2047.9%20200.0%2056.0%20L200%2056Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cellipse%20cx%3D%2294%22%20cy%3D%2246%22%20rx%3D%2210%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%22158%22%20cy%3D%2241%22%20rx%3D%2217%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2298%22%20cy%3D%2248%22%20rx%3D%2218%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2266%22%20cy%3D%2241%22%20rx%3D%2217%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%22166%22%20cy%3D%2250%22%20rx%3D%2211%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2225%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%2244%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2240%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2241%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2237%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22186%22%20cy%3D%2239%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22121%22%20cy%3D%2232%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2240%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2233%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2229%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");--cap2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2058%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23eef5fd%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239dbde3%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2056%20Q14.0%2020.1%2028.0%2045.4%20Q42.0%209.1%2056.0%2044.2%20Q67.0%2013.7%2078.0%2044.9%20Q96.0%2017.1%20114.0%2041.3%20Q128.0%2025.6%20142.0%2045.1%20Q160.0%2028.8%20178.0%2047.7%20Q189.0%2048.9%20200.0%2056.0%20L200%2056Z%22%20transform%3D%22translate%280%202.5%29%22%20fill%3D%22%23000%22%20fill-opacity%3D%22.32%22%2F%3E%3Cpath%20d%3D%22M0%2056%20Q14.0%2020.1%2028.0%2045.4%20Q42.0%209.1%2056.0%2044.2%20Q67.0%2013.7%2078.0%2044.9%20Q96.0%2017.1%20114.0%2041.3%20Q128.0%2025.6%20142.0%2045.1%20Q160.0%2028.8%20178.0%2047.7%20Q189.0%2048.9%20200.0%2056.0%20L200%2056Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cellipse%20cx%3D%22177%22%20cy%3D%2250%22%20rx%3D%2210%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%22179%22%20cy%3D%2240%22%20rx%3D%2216%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2240%22%20rx%3D%228%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2268%22%20cy%3D%2243%22%20rx%3D%2217%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2227%22%20cy%3D%2252%22%20rx%3D%2215%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%2236%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22163%22%20cy%3D%2228%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22144%22%20cy%3D%2229%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%2231%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2222%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22181%22%20cy%3D%2224%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%2242%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2283%22%20cy%3D%2235%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22153%22%20cy%3D%2224%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2232%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");--cap3:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2058%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23eef5fd%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239dbde3%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2056%20Q18.0%2019.2%2036.0%2048.7%20Q47.0%2017.8%2058.0%2043.6%20Q76.0%2020.2%2094.0%2043.7%20Q108.0%2016.6%20122.0%2045.5%20Q136.0%2010.4%20150.0%2042.2%20Q164.0%2031.2%20178.0%2050.4%20Q189.0%2051.5%20200.0%2056.0%20L200%2056Z%22%20transform%3D%22translate%280%202.5%29%22%20fill%3D%22%23000%22%20fill-opacity%3D%22.32%22%2F%3E%3Cpath%20d%3D%22M0%2056%20Q18.0%2019.2%2036.0%2048.7%20Q47.0%2017.8%2058.0%2043.6%20Q76.0%2020.2%2094.0%2043.7%20Q108.0%2016.6%20122.0%2045.5%20Q136.0%2010.4%20150.0%2042.2%20Q164.0%2031.2%20178.0%2050.4%20Q189.0%2051.5%20200.0%2056.0%20L200%2056Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cellipse%20cx%3D%22136%22%20cy%3D%2246%22%20rx%3D%229%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2245%22%20cy%3D%2246%22%20rx%3D%228%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2245%22%20cy%3D%2249%22%20rx%3D%2214%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%22121%22%20cy%3D%2247%22%20rx%3D%2218%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2249%22%20rx%3D%2216%22%20ry%3D%223%22%20fill%3D%22%238fb1da%22%20fill-opacity%3D%22.28%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2242%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%2229%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22151%22%20cy%3D%2240%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2228%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%2228%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2226%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%2237%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2239%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%2222%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2237%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");--ic0:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2048%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22i%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6fbff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238fc3ee%22%20stop-opacity%3D%22.85%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1.2%200Q4.3%2023.0%207.6%2046%20Q11.7%2023.0%2014.8%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M5.6%203L7.0%2040%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M20.5%200Q24.0%2023.0%2029.6%2046%20Q32.6%2023.0%2036.1%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M25.6%203L27.1%2040%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M34.5%200Q37.3%208.0%2041.1%2016%20Q44.0%208.0%2046.7%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M38.5%203L39.7%2010%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M58.9%200Q61.0%2015.0%2064.5%2030%20Q65.9%2015.0%2068.0%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M61.9%203L62.8%2024%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M75.6%200Q77.6%208.0%2078.6%2016%20Q82.5%208.0%2084.5%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M78.5%203L79.3%2010%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M89.4%200Q91.7%2015.0%2093.6%2030%20Q97.5%2015.0%2099.9%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M92.8%203L93.8%2024%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M111.6%200Q113.6%2019.0%20116.0%2038%20Q118.7%2019.0%20120.8%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M114.6%203L115.5%2032%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M121.4%200Q125.2%205.0%20128.9%2010%20Q134.4%205.0%20138.1%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M126.8%203L128.5%205%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M135.9%200Q139.7%208.0%20143.7%2016%20Q149.0%208.0%20152.8%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M141.4%203L143.1%2010%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M161.5%200Q164.4%2023.0%20168.3%2046%20Q171.4%2023.0%20174.3%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M165.6%203L166.9%2040%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M173.7%200Q177.5%208.0%20183.5%2016%20Q186.7%208.0%20190.4%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M179.1%203L180.8%2010%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");--ic1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2048%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22i%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6fbff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238fc3ee%22%20stop-opacity%3D%22.85%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1.9%200Q4.7%2011.0%207.3%2022%20Q11.3%2011.0%2014.1%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M5.9%203L7.1%2016%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M15.2%200Q18.4%2011.0%2022.2%2022%20Q26.1%2011.0%2029.3%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M19.8%203L21.2%2016%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M40.6%200Q42.6%2019.0%2046.3%2038%20Q47.4%2019.0%2049.4%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M43.5%203L44.4%2032%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M58.1%200Q61.4%208.0%2066.0%2016%20Q69.4%208.0%2072.7%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M62.9%203L64.3%2010%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M75.6%200Q78.8%208.0%2081.8%2016%20Q86.8%208.0%2090.1%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M80.3%203L81.7%2010%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M90.9%200Q92.9%2019.0%2094.1%2038%20Q98.0%2019.0%20100.1%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M93.8%203L94.8%2032%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M108.2%200Q111.6%205.0%20117.0%2010%20Q119.9%205.0%20123.3%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M113.1%203L114.6%205%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M125.2%200Q127.4%2015.0%20131.3%2030%20Q132.9%2015.0%20135.2%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M128.4%203L129.4%2024%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M143.3%200Q147.0%2015.0%20150.8%2030%20Q155.9%2015.0%20159.5%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M148.6%203L150.2%2024%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M168.3%200Q170.5%205.0%20174.3%2010%20Q175.9%205.0%20178.1%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M171.4%203L172.4%205%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M180.1%200Q182.7%2015.0%20184.7%2030%20Q189.0%2015.0%20191.5%200Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cpath%20d%3D%22M183.8%203L185.0%2024%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E")}
 .snowy :is(.bottom,.qbox){position:relative}
-.snowy :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge)::before{content:'';position:absolute;top:-34px;left:-3%;width:106%;height:56px;background:var(--cap0) no-repeat center/100% 100%;z-index:3;pointer-events:none}
-.snowy :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(2n)::before{background-image:var(--cap1)}
-.snowy :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(3n)::before{background-image:var(--cap2)}
-.snowy :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(5n)::before{background-image:var(--cap3)}
-.snowy :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.qbox,.badge)::after{content:'';position:absolute;left:4%;width:92%;bottom:-30px;height:44px;background:var(--ic0) no-repeat center/100% 100%;z-index:3;pointer-events:none}
-.snowy :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.qbox,.badge):nth-child(2n)::after{background-image:var(--ic1)}
-.snowy .cat::before{top:-6px;height:46px}
+.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge)::before{content:'';position:absolute;top:-34px;left:-3%;width:106%;height:56px;background:var(--cap0) no-repeat center/100% 100%;z-index:3;pointer-events:none}
+.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(2n)::before{background-image:var(--cap1)}
+.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(3n)::before{background-image:var(--cap2)}
+.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(5n)::before{background-image:var(--cap3)}
+.snowice :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.qbox,.badge)::after{content:'';position:absolute;left:4%;width:92%;bottom:-30px;height:44px;background:var(--ic0) no-repeat center/100% 100%;z-index:3;pointer-events:none}
+.snowice :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.qbox,.badge):nth-child(2n)::after{background-image:var(--ic1)}
+.snowcaps .cat::before{top:-6px;height:46px}
 .sk{animation:twk 2.2s ease-in-out infinite}
 .snowy .cat::before{top:0}
 #snowGround svg{position:absolute;left:0;bottom:0}
@@ -366,6 +366,21 @@ body.th-sakura .logo i::before,body.th-sakura .sp-logo i::before{content:"\f5bb"
 .pb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pb3 .pbt:last-child{grid-column:span 2}
 .pbt{height:120px;border:0;border-radius:20px;color:#fff;font-family:inherit;font-size:22px;font-weight:900;box-shadow:0 6px 14px rgba(0,0,0,.35);cursor:pointer}
 .pbt:active{transform:scale(.97)}.pbt:disabled{opacity:.4;cursor:not-allowed}
+.cph{width:92px;height:92px;border-radius:50%;background:#16a34a;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;animation:ringS .5s infinite alternate}
+@keyframes ringS{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#asBtn{position:fixed;bottom:84px;left:16px;z-index:16000;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--pink),#9333ea);color:#fff;font-size:22px;box-shadow:0 6px 16px rgba(0,0,0,.4);cursor:pointer}
+.msg{max-width:88%;padding:8px 12px;border-radius:14px;margin:6px 0;font-size:15px;line-height:1.6}.msg.me{background:var(--pink);margin-inline-start:auto}.msg.bot{background:var(--deep)}
+.lk{display:none;background:none;border:0;color:var(--mut);text-decoration:underline;font-family:inherit;margin-top:10px;cursor:pointer}
+.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge)::before{transform-origin:50% 100%;animation:capIn 3.5s ease-out both}
+.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(2n)::before{animation-delay:.5s}.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(3n)::before{animation-delay:1s}.snowcaps :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.cat,.bottom,.qbox,.badge):nth-child(5n)::before{animation-delay:1.6s}
+.snowice :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.qbox,.badge)::after{transform-origin:50% 0;animation:icIn 4s ease-out both}
+.snowice :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.qbox,.badge):nth-child(2n)::after{animation-delay:.7s}.snowice :is(.mc,.bc,.tm,.tp,.box,.hi,.gc,.qbox,.badge):nth-child(3n)::after{animation-delay:1.4s}
+@keyframes capIn{from{opacity:0;transform:scaleY(.12) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes icIn{from{opacity:0;transform:scaleY(.05)}to{opacity:1;transform:none}}
+#snowLayer #snowTop{animation:topIn 9s ease-out both}@keyframes topIn{from{transform:translateY(-105%)}to{transform:none}}
+body.snowy::after{animation:fadeIn 12s ease-in both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sp-flakes{display:none;position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.85) 2.6px,transparent 3.6px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.8px);background-size:97px 97px,151px 151px,53px 53px;background-position:0 0,40px 60px,20px 10px;animation:flk 7s linear infinite}
+body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30px 900px,10px 960px,0 400px}}
 /* admin */
 #adminPanel{position:fixed;bottom:12px;right:12px;width:340px;max-width:92vw;max-height:70vh;background:rgba(26,11,46,.97);border:2px solid var(--pink);border-radius:16px;z-index:25000;display:flex;flex-direction:column;overflow:hidden;font-size:13px}
 #adminPanel .ph{background:linear-gradient(90deg,var(--pink),#9333ea);padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
@@ -378,7 +393,7 @@ body.th-sakura .logo i::before,body.th-sakura .sp-logo i::before{content:"\f5bb"
 </head>
 <body>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="splash"><div class="sp-deco"></div><div class="sp-logo"><i class="fa-solid fa-crown"></i>سليني</div><div class="sp-sub">تحدَّ أصدقاءك</div><div class="sp-rm">رمضان كريم</div><div class="sp-dots"><i></i><i></i><i></i></div></div>
+<div id="splash"><div class="sp-flakes"></div><div class="sp-deco"></div><div class="sp-logo"><i class="fa-solid fa-crown"></i>سليني</div><div class="sp-sub">تحدَّ أصدقاءك</div><div class="sp-rm">رمضان كريم</div><div class="sp-dots"><i></i><i></i><i></i></div></div>
 
 <div id="welcomeModal" class="modal on"><div class="box">
 <i class="fa-solid fa-triangle-exclamation" style="font-size:48px;color:var(--soft);margin-bottom:14px"></i>
@@ -468,8 +483,27 @@ body.th-sakura .logo i::before,body.th-sakura .sp-logo i::before{content:"\f5bb"
 <div class="qbox"><div class="qcat"><span id="qCat"></span> — <i class="fa-solid fa-stopwatch"></i> <b id="qT">30</b></div><div id="qMedia"></div><div id="qTxt"></div><div class="ans" id="qAns"></div></div>
 <div class="chips" id="armed"></div>
 <button class="btn wide" id="showA" onclick="reveal()" style="margin-top:16px">أظهر الإجابة</button>
+<button class="lk" id="rpBtn" onclick="openAs({q:G.q.q,a:fixA(G.q)})">بلّغ عن خطأ في هذا السؤال</button>
 <div id="judge" class="help" style="display:none;margin-top:16px"><button id="j0" onclick="judge(0)"></button><button id="j1" onclick="judge(1)"></button><button onclick="judge(-1)">ولا أحد</button></div>
 </div>
+
+<div id="callModal" class="modal"><div class="box" style="text-align:center">
+<div class="cph"><i class="fa-solid fa-phone"></i></div>
+<h2 id="cName">صديقك</h2><p id="cSt">يتصل بك...</p>
+<div class="lnk" id="cBt"><button class="btn" id="cAns" style="background:#16a34a">رد</button><button class="btn" id="cNo" style="background:#dc2626">رفض</button></div>
+<div id="cBub" class="best" style="display:none;margin:10px 0"></div>
+<button class="btn" id="cEnd" style="display:none;background:#dc2626">إنهاء المكالمة</button>
+</div></div>
+
+<button id="asBtn" onclick="openAs()" aria-label="المساعد"><i class="fa-solid fa-comments"></i></button>
+<div id="asModal" class="modal"><div class="box" style="max-height:92vh;display:flex;flex-direction:column;text-align:right;max-width:470px">
+<h2 style="text-align:center">مساعد سليني</h2>
+<div id="asLog" style="flex:1;overflow:auto;min-height:150px;max-height:38vh;margin-bottom:8px"></div>
+<div class="chips" id="asChips"></div>
+<div id="asForm" style="display:none;margin-bottom:8px"></div>
+<div class="set" style="margin-bottom:8px"><input id="asIn" class="inp" style="margin:0;flex:1" placeholder="اكتب سؤالك..." autocomplete="off" onkeydown="if(event.key==='Enter')asSend()"><button class="btn" style="width:auto;margin:0;padding:10px 18px" onclick="asSend()">إرسال</button></div>
+<button class="btn" style="background:var(--deep);box-shadow:none" onclick="closeAs()">إغلاق</button>
+</div></div>
 
 <div id="themeModal" class="modal"><div class="box" style="max-height:90vh;overflow:auto;text-align:right">
 <h2 style="text-align:center">الثيمات والألوان</h2>
@@ -554,7 +588,7 @@ body.th-sakura .logo i::before,body.th-sakura .sp-logo i::before{content:"\f5bb"
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, getDocs, addDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, getDocs, addDoc, query, orderBy, limit, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 const app = initializeApp({
@@ -610,7 +644,7 @@ function buildPanel() {
   if ($('adminPanel')) return;
   const p = document.createElement('div');
   p.id = 'adminPanel';
-  p.innerHTML = '<div class="ph"><span><i class="fa-solid fa-crown"></i> لوحة الأدمن</span><button id="pClose" aria-label="إغلاق" style="background:none;border:none;color:#fff;font-size:16px"><i class="fa-solid fa-xmark"></i></button></div><div class="pb"><div id="pVis"></div><div id="pList"></div><div id="pGames"></div></div>';
+  p.innerHTML = '<div class="ph"><span><i class="fa-solid fa-crown"></i> لوحة الأدمن</span><button id="pClose" aria-label="إغلاق" style="background:none;border:none;color:#fff;font-size:16px"><i class="fa-solid fa-xmark"></i></button></div><div class="pb"><div id="pVis"></div><div id="pList"></div><div id="pGames"></div><div id="pFb"></div></div>';
   document.body.appendChild(p);
   $('pClose').onclick = () => p.style.display = 'none';
   loadAdmin();
@@ -635,7 +669,7 @@ async function loadAdmin() {
       });
       box.appendChild(row);
     });
-    loadGames();
+    loadGames(); loadFeedback();
   } catch (e) { $('pList').textContent = 'تعذّر جلب البيانات'; }
 }
 async function loadGames() {
@@ -647,6 +681,26 @@ async function loadGames() {
   } catch (e) {}
 }
 window.saveGame = async g => { try { if (auth.currentUser) await addDoc(collection(db, 'games'), { ...g, by: auth.currentUser.email, at: Date.now() }); } catch (e) {} };
+const fid = q => btoa(unescape(encodeURIComponent(q))).replace(/[+/=]/g, '').slice(0, 120);
+window.sendFeedback = async f => { await addDoc(collection(db, 'feedback'), { type: f.type, q: f.q, a: f.a, note: f.note, by: (auth.currentUser && auth.currentUser.email) || 'زائر', at: Date.now(), status: 'new' }); };
+(async () => { try { const sn = await getDocs(collection(db, 'fixes')); window.FIXES = {}; sn.forEach(d => { const x = d.data(); window.FIXES[x.q] = x.a; }); } catch (e) {} })();
+async function loadFeedback() {
+  const box = $('pFb'); box.textContent = '';
+  try {
+    const snap = await getDocs(query(collection(db, 'feedback'), orderBy('at', 'desc'), limit(30)));
+    const h = document.createElement('b'); h.textContent = 'الاستشارات والأخطاء'; box.appendChild(h);
+    snap.forEach(d => {
+      const x = d.data(), r = document.createElement('div'); r.className = 'ur';
+      r.textContent = (x.type === 'error' ? 'خطأ: ' : 'استشارة: ') + (x.q ? x.q + ' — ' : '') + x.note + ' (' + x.by + ') [' + x.status + ']'; box.appendChild(r);
+      if (x.type === 'error' && x.q) {
+        const i = document.createElement('input'); i.placeholder = 'الإجابة الصحيحة'; i.value = x.a || ''; i.style.cssText = 'width:100%;margin-top:6px;padding:4px;border-radius:6px'; r.appendChild(i);
+        const b = document.createElement('button'); b.textContent = 'تطبيق التصحيح'; b.onclick = async () => { try { await setDoc(doc(db, 'fixes', fid(x.q)), { q: x.q, a: i.value.trim() }); await updateDoc(doc(db, 'feedback', d.id), { status: 'fixed' }); showToast('تم تطبيق التصحيح للجميع'); loadFeedback(); } catch (e) { showToast('غير مسموح'); } }; r.appendChild(b);
+      }
+      const ok = document.createElement('button'); ok.textContent = 'تم'; ok.onclick = async () => { try { await updateDoc(doc(db, 'feedback', d.id), { status: 'done' }); loadFeedback(); } catch (e) {} }; r.appendChild(ok);
+      const del = document.createElement('button'); del.textContent = 'حذف'; del.onclick = async () => { try { await deleteDoc(doc(db, 'feedback', d.id)); loadFeedback(); } catch (e) {} }; r.appendChild(del);
+    });
+  } catch (e) {}
+}
 window.openAdmin = () => {
   const p = $('adminPanel');
   if (p) p.style.display = 'flex';
@@ -850,6 +904,8 @@ function openQ(c, q) {
   G.cur.forEach(k => { const d = document.createElement('div'); d.className = 'ab'; d.innerHTML = LI[k] + '<span></span>'; d.lastChild.textContent = LF[k]; ar.appendChild(d); });
   if (G.cur.has(3)) { clearInterval(G.tm); $('qT').textContent = '∞'; } else clock(S.timer + (G.cur.has(1) ? 30 : 0));
   if (G.cur.has(0)) showToast('جاوب جوابين: عندكم محاولتان للإجابة');
+  if (G.cur.has(1)) setTimeout(() => friendCall(q), 700);
+  $('rpBtn').style.display = 'none';
   show('qScreen');
 }
 function clock(n) {
@@ -861,11 +917,11 @@ function clock(n) {
 }
 function reveal() {
   click(); G.ans = 1; clearInterval(G.tm); G.dt = (performance.now() - G.t0) / 1000;
-  $('qAns').textContent = G.q.a; $('qAns').style.display = 'block';
+  $('qAns').textContent = fixA(G.q); $('qAns').style.display = 'block'; $('rpBtn').style.display = 'inline-block';
   const am = G.q.m;
   if (am && am.aart && IMG[am.aart]) { const d = document.createElement('div'); d.className = 'aimg'; d.innerHTML = IMG[am.aart]; $('qAns').appendChild(d); }
   if (am && okUrl(am.aimg)) { const im = document.createElement('img'); im.src = am.aimg; im.alt = ''; $('qAns').appendChild(im); }
-  if (!(am && (am.aart || am.aimg))) { const d = document.createElement('div'); d.className = 'aimg'; $('qAns').appendChild(d); showAnsImg(d, G.q.a, G.c); }
+  if (!(am && (am.aart || am.aimg))) { const d = document.createElement('div'); d.className = 'aimg'; $('qAns').appendChild(d); showAnsImg(d, fixA(G.q), G.c); }
   $('showA').style.display = 'none'; $('judge').style.display = 'flex';
   $('j0').disabled = false; $('j1').disabled = false;
 }
@@ -929,7 +985,7 @@ function openSettings() { click(); $('sSound').checked = S.sound; $('vol').value
 function saveSettings() {
   const old = S;
   S = { ...old, sound: $('sSound').checked, vol: +$('vol').value, timer: +$('sTimer').value, size: +$('sSize').value, anim: $('sAnim').checked, phone: $('sPhone').value, lang: $('sLang').value, snow: $('sSnow').checked, adaptive: $('sAdapt').checked, music: $('sMusic').checked };
-  saveS(); if (old.lang !== S.lang) { location.reload(); return; } if (old.snow !== S.snow) { S.snow ? snowOn() : snowOff(); } applyS(); if (!S.music || !S.sound) musicStop(); else if (!mus) musicStart(S.theme); $('settingsModal').classList.remove('on'); showToast('تم حفظ الإعدادات'); click();
+  saveS(); if (old.lang !== S.lang) { location.reload(); return; } if (old.snow !== S.snow) { document.body.classList.toggle('snowmode', S.snow); if (S.snow) { playSplash(3600); setTimeout(snowOn, 3700); } else snowOff(); } applyS(); if (!S.music || !S.sound) musicStop(); else if (!mus) musicStart(S.theme); $('settingsModal').classList.remove('on'); showToast('تم حفظ الإعدادات'); click();
 }
 document.querySelectorAll('.mc,.badge,.wal').forEach(e => { e.tabIndex = 0; e.setAttribute('role', 'button'); e.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); e.click(); } }; });
 let R = { again: () => startGame() };
@@ -1183,7 +1239,7 @@ const RMD = '<div class="rm-bunt"></div>' + lant(36, '', 'left:22%') + lant(70, 
 function playSplash(ms) {
   const o = $('splash'); if (o) o.remove();
   const d = document.createElement('div'); d.id = 'splash';
-  d.innerHTML = '<div class="sp-deco">' + decoHTML(S.theme) + '</div><div class="sp-logo"><i class="fa-solid fa-crown"></i>سليني</div><div class="sp-sub">تحدَّ أصدقاءك</div><div class="sp-rm">رمضان كريم</div><div class="sp-dots"><i></i><i></i><i></i></div>';
+  d.innerHTML = '<div class="sp-flakes"></div><div class="sp-deco">' + decoHTML(S.theme) + '</div><div class="sp-logo"><i class="fa-solid fa-crown"></i>سليني</div><div class="sp-sub">تحدَّ أصدقاءك</div><div class="sp-rm">رمضان كريم</div><div class="sp-dots"><i></i><i></i><i></i></div>';
   document.body.prepend(d); setGreet(); setTimeout(() => d.classList.add('out'), ms); setTimeout(() => d.remove(), ms + 700);
 }
 function applyTheme() {
@@ -1513,7 +1569,22 @@ function balloon(a, N, done) {
   say();
 }
 // ---- my questions (custom categories, stored on this device) ----
-const BASEN = CATS.length, CQK = 'saleny_cq';
+const BASEN = CATS.length + 1, CQK = 'saleny_cq';
+CATS.push(['ذكاء اصطناعي', 'robot', []]); ART.push('<i class="fa-solid fa-robot"></i>'); ART_C.push(['#0891b2', '#1e1b4b']);
+const MORE = {"0": {"200": [["ما ناتج 15 + 27؟", "42"], ["ما العدد التالي: 5، 10، 15، 20، ؟", "25"], ["إذا كان لديك 10 تفاحات وأكلت 3، كم يبقى؟", "7"], ["كم دقيقة في ساعتين؟", "120"]], "400": [["ما العدد التالي: 2، 6، 12، 20، 30، ؟", "42"], ["أب عمره 40 سنة وابنه 10، بعد كم سنة يصير عمر الأب ضعف عمر الابن؟", "20"], ["ما ناتج 25 × 16؟", "400"], ["ما ناتج 15٪ من 240؟", "36"]], "600": [["ما العدد التالي: 3، 5، 9، 17، 33، ؟", "65"], ["ثلاثة عمال ينجزون عملاً في 6 أيام، كم يوماً يحتاج 9 عمال لنفس العمل؟", "2"], ["ما مجموع الأعداد من 1 إلى 100؟", "5050"], ["ما العدد التالي: 1، 4، 27، 256، ؟", "3125"]]}, "1": {"200": [["من هو لاعب الأرجنتين صاحب القميص رقم 10 والملقب بالأسطورة؟", "ميسي"], ["كم عدد اللاعبين داخل الملعب في فريق كرة السلة؟", "5"], ["ما لون البطاقة التي تعني الطرد في كرة القدم؟", "الحمراء"], ["ما اسم الرياضة التي تُلعب بمضرب وريشة؟", "كرة الريشة"]], "400": [["أي دولة فازت بأكثر عدد من بطولات كأس العالم لكرة القدم؟", "البرازيل"], ["من هو هداف كأس العالم 2022 بحسب الحذاء الذهبي؟", "مبابي"], ["كم عدد حلقات شعار الألعاب الأولمبية؟", "5"], ["في أي مدينة أُقيمت أولمبياد 2016؟", "ريو دي جانيرو"]], "600": [["من هو اللاعب الوحيد الذي فاز بكأس العالم ثلاث مرات؟", "بيليه"], ["في أي عام أُقيمت أول بطولة لكأس العالم لكرة القدم؟", "1930"], ["أي دولة استضافت كأس العالم 2010؟", "جنوب أفريقيا"], ["كم جولة في نزال الملاكمة على لقب العالم للوزن الثقيل عادةً؟", "12"]]}, "2": {"200": [["ما اسم الدمية الخشبية التي يطول أنفها عندما تكذب؟", "بينوكيو"], ["ما اسم المدينة التي يعيش فيها باتمان؟", "جوثام"], ["في أي فيلم كرتوني تغني الأميرة إلسا؟", "فروزن"], ["ما اسم الدب الأصفر عاشق العسل في الكرتون؟", "ويني الدبدوب"]], "400": [["من أخرج سلسلة أفلام سيد الخواتم؟", "بيتر جاكسون"], ["من لعب دور جاك سبارو في قراصنة الكاريبي؟", "جوني ديب"], ["من هو بطل مسلسل البوكيمون ورفيقه بيكاتشو؟", "آش"], ["من جسّد شخصية آيرون مان في أفلام مارفل؟", "روبرت داوني جونيور"]], "600": [["من هو مخرج فيلم الأب الروحي؟", "فرانسيس فورد كوبولا"], ["من هو مخرج فيلم بداية (Inception)؟", "كريستوفر نولان"], ["في أي سنة صدر الجزء الأول من هاري بوتر في السينما؟", "2001"], ["ما اسم أول فيلم صدر من سلسلة حرب النجوم؟", "أمل جديد"]]}, "3": {"200": [["كم عدد أيام الأسبوع؟", "7"], ["ما أطول حيوان في العالم؟", "الزرافة"], ["كم عدد ألوان قوس قزح؟", "7"], ["ما الحيوان الملقّب بسفينة الصحراء؟", "الجمل"]], "400": [["ما أكبر قارة في العالم مساحةً؟", "آسيا"], ["ما اسم أكبر صحراء حارة في العالم؟", "الصحراء الكبرى"], ["كم عدد أسنان الإنسان البالغ؟", "32"], ["ما العملة الرسمية في اليابان؟", "الين"]], "600": [["ما أصغر عظمة في جسم الإنسان؟", "الركاب"], ["ما اسم أعمق نقطة في المحيطات؟", "خندق ماريانا"], ["ما العنصر الأكثر وفرة في القشرة الأرضية؟", "الأكسجين"], ["كم عدد الكروموسومات في الخلية البشرية؟", "46"]]}, "4": {"200": [["ما اسم محرك البحث الأشهر في العالم؟", "جوجل"], ["ما اسم الشبكة اللاسلكية التي نتصل بها بالإنترنت في البيت؟", "واي فاي"], ["ما الجهاز الذي نتحكم به بمؤشر الحاسوب؟", "الفأرة"], ["ما اسم الشركة المصنّعة للآيفون؟", "آبل"]], "400": [["ما لغة البرمجة التي شعارها ثعبان؟", "بايثون"], ["ماذا يعني اختصار RAM؟", "ذاكرة الوصول العشوائي"], ["من هو مؤسس فيسبوك؟", "مارك زوكربيرغ"], ["ما اللغة المستخدمة لإدارة قواعد البيانات؟", "SQL"]], "600": [["ماذا يعني اختصار HTTP؟", "بروتوكول نقل النص التشعبي"], ["ما النظام العددي الذي يعتمد عليه الحاسوب؟", "الثنائي"], ["من هو مبتكر شبكة الويب العالمية؟", "تيم بيرنرز لي"], ["كم بت في البايت الواحد؟", "8"]]}, "5": {"200": [["ما الشيء الذي له عين ولا يرى؟", "الإبرة"], ["ما الشيء الذي له مفاتيح ولا يفتح باباً؟", "البيانو"], ["ما الشيء الذي كلما أخذت منه كبر؟", "الحفرة"], ["ما الشيء الذي يجري ولا يمشي؟", "الماء"]], "400": [["ما الشيء الذي يُكسر ولا يُرى ولا يُلمس؟", "الوعد"], ["ما الشيء الذي يدور حول العالم وهو في مكانه؟", "الطابع"], ["ما الشيء الذي تراه في الليل ثلاث مرات وفي النهار مرة؟", "حرف اللام"], ["ما الشيء الذي يمشي بلا أقدام؟", "الساعة"]], "600": [["ما الشيء الذي كلما جفّ ازداد بللاً؟", "المنشفة"], ["ما الشيء الذي ليس له بداية ولا نهاية؟", "الدائرة"], ["رجل ينظر إلى صورة ويقول: لا أخ لي ولا أخت، لكن أبو هذا الرجل ابن أبي. من في الصورة؟", "ابنه"], ["ما الشيء الذي يكتب بلا يد ويتكلم بلا لسان؟", "الكتاب"]]}, "6": {"200": [["في أي قارة تقع مصر؟", "أفريقيا"], ["ما اسم أطول نهر في أفريقيا؟", "النيل"], ["ما عاصمة إيطاليا؟", "روما"], ["ما اسم أكبر جزيرة في العالم؟", "غرينلاند"]], "400": [["ما عاصمة ألمانيا؟", "برلين"], ["ما أكبر بحيرة في أفريقيا؟", "بحيرة فيكتوريا"], ["في أي دولة يقع جبل فوجي؟", "اليابان"], ["ما المضيق الذي يفصل آسيا عن أوروبا في إسطنبول؟", "البوسفور"]], "600": [["ما عاصمة كازاخستان؟", "أستانا"], ["ما أصغر قارة في العالم مساحةً؟", "أستراليا"], ["ما اسم أطول سلسلة جبلية على اليابسة؟", "جبال الأنديز"], ["ما أعمق بحيرة في العالم؟", "بحيرة بايكال"]]}, "7": {"200": [["ما اسم الكتاب المقدس للمسلمين؟", "القرآن الكريم"], ["كم عدد الصلوات المفروضة في اليوم؟", "5"], ["ما اسم المدينة التي هاجر إليها النبي ﷺ؟", "المدينة المنورة"], ["ما اسم شهر الصيام؟", "رمضان"]], "400": [["من هو الخليفة الراشد الثاني؟", "عمر بن الخطاب"], ["كم عدد أجزاء القرآن الكريم؟", "30"], ["ما اسم أول مؤذن في الإسلام؟", "بلال بن رباح"], ["ما اسم أول معركة كبرى بين المسلمين وقريش في السنة الثانية للهجرة؟", "بدر"]], "600": [["ما أقصر سورة في القرآن الكريم؟", "الكوثر"], ["ما السورة التي يقال إنها قلب القرآن؟", "يس"], ["ما اسم والد النبي إبراهيم عليه السلام كما ورد في القرآن؟", "آزر"], ["كم عدد الأنبياء المذكورين بأسمائهم في القرآن الكريم؟", "25"]]}, "8": {"200": [["ما اسم السفينة الشهيرة التي غرقت عام 1912؟", "تيتانيك"], ["في أي قارة قامت الحضارة الفرعونية؟", "أفريقيا"], ["ما اسم أول إنسان سافر إلى الفضاء؟", "يوري غاغارين"], ["ما اسم الحضارة التي بنت الأهرامات؟", "الفرعونية"]], "400": [["في أي عام سقط جدار برلين؟", "1989"], ["من هو القائد الفرنسي الذي هُزم في معركة واترلو؟", "نابليون"], ["ما اسم الملكة الفرعونية المشهورة بجمالها؟", "نفرتيتي"], ["في أي عام بدأت الحرب العالمية الثانية؟", "1939"]], "600": [["ما اسم المعاهدة التي أنهت الحرب العالمية الأولى مع ألمانيا؟", "فرساي"], ["من هو القائد المسلم الذي فتح الأندلس؟", "طارق بن زياد"], ["من هو الإمبراطور الروماني الذي يُنسب إليه حريق روما؟", "نيرون"], ["في أي عام سقطت بغداد على يد المغول؟", "1258"]]}, "9": {"200": [["ما الكوكب الأقرب إلى الشمس؟", "عطارد"], ["كم عدد أرجل الحشرة؟", "6"], ["ما العضو الذي يضخ الدم في الجسم؟", "القلب"], ["ما اسم الغاز الذي تحتاجه النار لتشتعل؟", "الأكسجين"]], "400": [["ما الكوكب المعروف بحلقاته؟", "زحل"], ["ما أكبر عضو في جسم الإنسان؟", "الجلد"], ["ما اسم العملية التي تصنع بها النباتات غذاءها؟", "البناء الضوئي"], ["من هو العالم صاحب نظرية النسبية؟", "ألبرت أينشتاين"]], "600": [["ما اسم أقرب نجم إلى الأرض بعد الشمس؟", "بروكسيما سنتوري"], ["ما الرقم الذري للكربون؟", "6"], ["ما وحدة قياس القوة في النظام الدولي؟", "النيوتن"], ["ما العنصر الذي رمزه Fe؟", "الحديد"]]}, "10": {"200": [["ما عاصمة إسبانيا؟", "مدريد", {"img": "https://flagcdn.com/w320/es.png"}], ["ما عاصمة السودان؟", "الخرطوم", {"img": "https://flagcdn.com/w320/sd.png"}], ["ما عاصمة العراق؟", "بغداد", {"img": "https://flagcdn.com/w320/iq.png"}], ["ما عاصمة لبنان؟", "بيروت", {"img": "https://flagcdn.com/w320/lb.png"}]], "400": [["ما عاصمة الجزائر؟", "الجزائر", {"img": "https://flagcdn.com/w320/dz.png"}], ["ما عاصمة البرازيل؟", "برازيليا", {"img": "https://flagcdn.com/w320/br.png"}], ["ما عاصمة الأرجنتين؟", "بوينس آيرس", {"img": "https://flagcdn.com/w320/ar.png"}], ["ما عاصمة كوريا الجنوبية؟", "سيول", {"img": "https://flagcdn.com/w320/kr.png"}]], "600": [["ما عاصمة سويسرا؟", "برن", {"img": "https://flagcdn.com/w320/ch.png"}], ["ما عاصمة تنزانيا؟", "دودوما", {"img": "https://flagcdn.com/w320/tz.png"}], ["ما عاصمة ميانمار؟", "نايبيداو", {"img": "https://flagcdn.com/w320/mm.png"}], ["ما عاصمة نيوزيلندا؟", "ويلينغتون", {"img": "https://flagcdn.com/w320/nz.png"}]]}, "11": {"200": [["ما الحشرة التي تنتج العسل؟", "النحل"], ["ما اسم صغير البقرة؟", "العجل"], ["ما الحيوان الذي له خرطوم طويل؟", "الفيل"], ["ما الطائر الذي لا يطير ويعيش في القطب الجنوبي؟", "البطريق"]], "400": [["كم عدد قلوب الأخطبوط؟", "3"], ["ما أسرع طائر في العالم عند الانقضاض؟", "الشاهين"], ["ما الثدييات الوحيدة القادرة على الطيران؟", "الخفافيش"], ["ما الحيوان الذي يُلقّب بأبطأ الثدييات؟", "الكسلان"]], "600": [["ما اسم صغير الكنغر؟", "جوي"], ["كم عدد حجرات معدة البقرة؟", "4"], ["ما أكبر طائر في العالم؟", "النعامة"], ["ما الحيوان الثديي الذي يعيش أكثر من 200 سنة؟", "الحوت المقوس الرأس"]]}, "12": {"200": [["ما جمع كلمة قلم؟", "أقلام"], ["ما ضد كلمة طويل؟", "قصير"], ["ما مؤنث كلمة معلم؟", "معلمة"], ["ما اسم اليوم الذي يلي الخميس؟", "الجمعة"]], "400": [["ما نوع الجملة التي تبدأ باسم؟", "اسمية"], ["ما جمع كلمة مدينة؟", "مدن"], ["ما الفعل الماضي من (يكتب)؟", "كتب"], ["ما مرادف كلمة جميل؟", "حسن"]], "600": [["ما المثنى من كلمة معلم في حالة الرفع؟", "معلمان"], ["ما ضد كلمة الإقبال؟", "الإدبار"], ["ما جمع كلمة وزير؟", "وزراء"], ["ما اسم الجمع الذي لا مفرد له من لفظه مثل قوم؟", "اسم جمع"]]}, "13": {"200": [["ماذا يعني الاختصار AI؟", "الذكاء الاصطناعي"], ["ما اسم المساعد الصوتي من آبل؟", "سيري"], ["ما اسم المساعد الصوتي من أمازون؟", "أليكسا"], ["ما اسم الروبوت الذي يصنع الأكواب والآلات في المصانع ويعمل بذراع؟", "الذراع الآلية"]], "400": [["ما اسم المساعد الذكي الذي طورته شركة Anthropic؟", "Claude"], ["ماذا يعني اختصار LLM؟", "نموذج لغوي كبير"], ["ما اسم مختبر الذكاء الاصطناعي التابع لجوجل الذي طوّر AlphaGo؟", "DeepMind"], ["في أي لعبة هزم برنامج AlphaGo بطلاً عالمياً عام 2016؟", "غو"]], "600": [["ما اسم الاختبار الذي اقترحه آلان تورنج لقياس ذكاء الآلة؟", "اختبار تورنج"], ["ما اسم بنية الشبكات العصبية التي ظهرت عام 2017 وتقوم عليها النماذج اللغوية؟", "Transformer"], ["ما اسم الحاسوب الذي هزم كاسباروف في الشطرنج عام 1997؟", "Deep Blue"], ["ما اسم تقنية تعلّم الآلة التي تتعلم بالمكافأة والعقاب؟", "التعلم المعزز"]]}}, QL = {"ما العدد التالي: 1، 4، 9، 16، ؟": 200, "كم عدد سور القرآن الكريم؟": 400, "من هو أول رئيس للولايات المتحدة؟": 400, "ما عاصمة المغرب؟": 400, "ما أصلب مادة طبيعية؟": 400, "ما الحرف الذي يُكتب ولا يُنطق في كلمة مائة؟": 600};
+let QB = null;
+function buildQB() { QB = CATS.slice(0, BASEN).map((c, i) => { const b = { 200: [], 400: [], 600: [] }; c[2].forEach((x, k) => b[QL[x[0]] || LV[k]].push(x)); const m = MORE[i] || {}; [200, 400, 600].forEach(l => (m[l] || []).forEach(x => b[l].push(x))); return b; }); }
+const SEENK = 'saleny_seen';
+function pickQs(list, k) {
+  let seen; try { seen = new Set(JSON.parse(localStorage.getItem(SEENK) || '[]')); } catch (e) { seen = new Set(); }
+  let pool = list.filter(x => !seen.has(x[0]));
+  if (pool.length < k) { list.forEach(x => seen.delete(x[0])); pool = list.slice(); }
+  const ch = sh(pool).slice(0, k); ch.forEach(x => seen.add(x[0]));
+  try { localStorage.setItem(SEENK, JSON.stringify([...seen].slice(-2000))); } catch (e) {}
+  return ch;
+}
+const fixA = q => (window.FIXES && window.FIXES[q.q]) || q.a;
+
 const cqLoad = () => { try { return JSON.parse(localStorage.getItem(CQK) || '{}'); } catch (e) { return {}; } };
 const cqSave = o => { try { localStorage.setItem(CQK, JSON.stringify(o)); } catch (e) {} };
 const cqOk = qs => [200, 400, 600].every(l => qs.filter(x => x.l === l).length >= 2);
@@ -1522,16 +1593,16 @@ function cqApply() {
   Object.entries(cqLoad()).forEach(([name, qs]) => { if (cqOk(qs)) { CATS.push([name, 'pen-to-square', []]); ART.push('<i class="fa-solid fa-pen-to-square"></i>'); ART_C.push(['#0ea5e9', '#075985']); } });
 }
 function catQs(i) {
-  if (i < BASEN) return CATS[i][2];
-  const qs = cqLoad()[CATS[i][0]] || [], pick = l => sh(qs.filter(x => x.l === l)).slice(0, 2).map(x => x.img && okUrl(x.img) ? [x.q, x.a, { img: x.img }] : [x.q, x.a]);
-  return [...pick(200), ...pick(400), ...pick(600)];
+  if (i < BASEN) { if (!QB) buildQB(); const b = QB[i]; return [...pickQs(b[200], 2), ...pickQs(b[400], 2), ...pickQs(b[600], 2)]; }
+  const qs = (cqLoad()[CATS[i][0]] || []).map(x => x.img && okUrl(x.img) ? [x.q, x.a, { img: x.img }] : [x.q, x.a]), lv = l => (cqLoad()[CATS[i][0]] || []).map((x, k) => x.l === l ? qs[k] : null).filter(Boolean);
+  return [...pickQs(lv(200), 2), ...pickQs(lv(400), 2), ...pickQs(lv(600), 2)];
 }
 function openCq() { show('cqScreen'); cqRender(); }
 function cqAdd() {
   const name = $('cqCat').value.trim(), q = $('cqQ').value.trim(), a = $('cqA').value.trim(), l = +$('cqL').value, img = $('cqI').value.trim();
   if (!name || !q || !a) return showToast('اكتب اسم القسم والسؤال والإجابة');
-  const o = cqLoad(); (o[name] = o[name] || []).push({ q, a, l, img: img && okUrl(img) ? img : '' });
-  cqSave(o); cqApply(); $('cqQ').value = ''; $('cqA').value = ''; $('cqI').value = ''; showToast('تمت إضافة السؤال'); cqRender();
+  const o = cqLoad(), was = cqOk(o[name] || []); (o[name] = o[name] || []).push({ q, a, l, img: img && okUrl(img) ? img : '' });
+  cqSave(o); cqApply(); if (!was && cqOk(o[name])) setTimeout(() => showToast('قسم "' + name + '" جاهز وأضيف لخيارات ابدأ اللعبة'), 1600); $('cqQ').value = ''; $('cqA').value = ''; $('cqI').value = ''; showToast('تمت إضافة السؤال'); cqRender();
 }
 function cqRender() {
   const o = cqLoad(), L = $('cqLs'); L.textContent = ''; $('cqDl').innerHTML = '';
@@ -1649,6 +1720,78 @@ function pEnd() {
   addPts(P.s.reduce((x, y) => x + y, 0) * 20); R.again = startParty; show('resultScreen'); if (wn >= 0) celebrate('الفائز: ' + P.names[wn]);
 }
 function gBack() { if (P.active) { if (confirm('تبي تخرج من الحفلة؟')) { P.active = 0; show('homeScreen'); } } else show('gamesScreen'); }
+// ---- call a friend: ring, answer, spoken hint with a small error rate ----
+const FR = ['أبو خالد', 'سارة', 'محمد', 'لينا', 'أبو سالم'];
+let ringIv = null;
+function ringStart() {
+  ringStop();
+  const r = () => { if (!S.sound) return; [0, .45].forEach(d => { const t = actx.currentTime + d; [440, 480].forEach(f => { const o = actx.createOscillator(), g = actx.createGain(), v = Math.min(.25, .12 * S.vol * 2 + .02); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.setValueAtTime(v, t + .35); g.gain.linearRampToValueAtTime(0, t + .4); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .42); }); }); };
+  r(); ringIv = setInterval(r, 2200);
+}
+function ringStop() { clearInterval(ringIv); ringIv = null; }
+function speak(t) {
+  try {
+    if (!S.sound || !window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices().find(x => /^ar/i.test(x.lang));
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ar-SA';
+    u.rate = .95; u.volume = Math.min(1, .4 + S.vol); speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function distract(a) {
+  const pool = [];
+  try { if (!QB) buildQB(); const i = G.c.i, src = i < BASEN ? QB[i] : { x: (cqLoad()[CATS[i][0]] || []).map(y => [y.q, y.a]) }; Object.values(src).forEach(arr => arr.forEach(x => { if (x[1] !== a) pool.push(x[1]); })); } catch (e) {}
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : 'ما أدري';
+}
+function friendLine(q) {
+  const A = fixA(q), wrong = Math.random() < .12, ans = wrong ? distract(A) : A, sure = Math.random() < (wrong ? .5 : .7);
+  const a = ['أنا متأكد، الجواب: ', 'أكيد! الجواب هو ', 'هذا السؤال أعرفه، الجواب: '], b = ['أظن إن الجواب ', 'يمكن الجواب ', 'والله ما أنا متأكد بس أحس إن الجواب '];
+  return sure ? a[Math.floor(Math.random() * a.length)] + ans : b[Math.floor(Math.random() * b.length)] + ans + '، بس لا تعتمد علي كثير';
+}
+function friendCall(q) {
+  const m = $('callModal'); if (!m) return; $('cName').textContent = FR[Math.floor(Math.random() * FR.length)];
+  $('cSt').textContent = 'يتصل بك...'; $('cBub').style.display = 'none'; $('cEnd').style.display = 'none'; $('cBt').style.display = 'flex'; m.classList.add('on');
+  try { if (actx.state === 'suspended') actx.resume(); } catch (e) {} ringStart();
+  const end = () => { ringStop(); try { speechSynthesis.cancel(); } catch (e) {} m.classList.remove('on'); };
+  $('cNo').onclick = () => { end(); showToast('رفضت المكالمة'); };
+  $('cEnd').onclick = end;
+  $('cAns').onclick = () => { ringStop(); $('cBt').style.display = 'none'; $('cSt').textContent = 'متصل'; const t = friendLine(q); $('cBub').textContent = t; $('cBub').style.display = 'block'; $('cEnd').style.display = 'block'; speak(t); };
+}
+// ---- assistant: answers game questions, takes consultations and error reports for the owner ----
+const AS_FAQ = [
+  [/وسيل|مساعد|حفر|فخ|اتصال|استريح|جاوب/, 'وسائل المساعدة: كل فريق يختار 3 قبل اللعب. فعّلها قبل اختيار الخانة. الحفرة: لو أجاب فريقك صح تُخصم النقاط من الخصم. الفخ: لو الخصم أجاب صح يخسر النقاط. استريح: بدون وقت. اتصال بصديق: يرن عليك صديق ويعطيك إجابة (فيه احتمال صغير يغلط!). جاوب جوابين: محاولتان.'],
+  [/نقاط|محفظ|ثيم|لون/, 'النقاط تُجمع من نتائج الألعاب والمكافأة اليومية وتحفظ في محفظتك. تفتح بها الثيمات من أيقونة العملة أعلى الصفحة.'],
+  [/اضاف|أضف|سؤال|اسئل|أسئل|قسم/, 'من زر "أسئلتي" تصنع قسمك الخاص: أضف سؤالين على الأقل لكل مستوى (200 و400 و600) ويظهر تلقائياً في ابدأ اللعبة.'],
+  [/لاعب|حفل|العاب|ألعاب/, 'قسم الألعاب فيه ألعاب لفريقين، ووضع الحفلة لـ3 و4 لاعبين على نفس الجهاز بأزرار ملونة لكل لاعب.'],
+  [/ثلج|ريح|شتا/, 'وضع الثلج من الإعدادات: يبدأ بتساقط الثلج، ثم يتراكم على الأسفل، ثم الحواف والجليد. صوت الريح يأتي معه فقط ويتبع مستوى الصوت.'],
+  [/كيف.*(ألعب|العب)|ابدأ|بداية|قواعد/, 'ابدأ اللعبة: كل فريق يختار 3 أقسام وأسماء ووسائل. اختاروا خانة (200 سهل، 400 متوسط، 600 صعب)، ناقشوا الإجابة، اضغطوا "أظهر الإجابة" وحدّدوا من أجاب صح.']
+];
+function asMsg(t, me) { const d = document.createElement('div'); d.className = 'msg ' + (me ? 'me' : 'bot'); d.textContent = t; $('asLog').appendChild(d); $('asLog').scrollTop = 1e5; }
+function asChips() {
+  const c = $('asChips'); c.textContent = '';
+  [['كيف ألعب؟', () => asAsk('كيف ألعب؟')], ['وسائل المساعدة', () => asAsk('وسائل المساعدة')], ['الثلج والثيمات', () => asAsk('الثلج')], ['بلّغ عن خطأ', () => asForm('error')], ['أرسل استشارة', () => asForm('consult')]].forEach(([n, f]) => { const b = document.createElement('button'); b.textContent = n; b.style.flex = '1 1 40%'; b.onclick = f; c.appendChild(b); });
+}
+function openAs(pre) {
+  $('asModal').classList.add('on');
+  if (!$('asLog').children.length) { asMsg('أهلاً! أنا مساعد سليني. اسألني عن اللعبة، أو أرسل استشارة أو بلاغ عن خطأ بسؤال لمالك الموقع ليراجعه ويصحّحه.'); asChips(); }
+  if (pre) asForm('error', pre);
+}
+function closeAs() { $('asModal').classList.remove('on'); }
+function asAsk(t) { asMsg(t, 1); const f = AS_FAQ.find(x => x[0].test(t)); if (f) asMsg(f[1]); else { asMsg('ما عندي جواب جاهز لهذا. تقدر ترسله كاستشارة لمالك الموقع:'); asForm('consult', { note: t }); } }
+function asSend() { const t = $('asIn').value.trim(); if (!t) return; $('asIn').value = ''; asAsk(t); }
+function asForm(type, pre) {
+  pre = pre || {}; const f = $('asForm'); f.style.display = 'block'; f.textContent = '';
+  const mk = (ph, v, id) => { const i = document.createElement('input'); i.className = 'inp'; i.id = id; i.placeholder = ph; i.maxLength = 300; i.value = v || ''; f.appendChild(i); return i; };
+  if (type === 'error') { mk('نص السؤال الذي فيه خطأ', pre.q, 'fq'); mk('الإجابة المسجلة (إن وُجدت)', pre.a, 'fa0'); mk('ما هو الخطأ؟ وما الإجابة الصحيحة برأيك؟', '', 'fn'); } else mk('اكتب استشارتك أو اقتراحك', pre.note, 'fn');
+  const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'إرسال لمالك الموقع';
+  b.onclick = async () => {
+    const note = $('fn').value.trim(); if (!note) return showToast('اكتب التفاصيل أولاً');
+    const rec = { type, q: type === 'error' ? $('fq').value.trim() : '', a: type === 'error' ? $('fn').value.trim().slice(0, 120) : '', note: type === 'error' ? 'الإجابة المسجلة: ' + $('fa0').value.trim() + ' | ' + note : note };
+    b.disabled = true; try { const l = JSON.parse(localStorage.getItem('saleny_fb') || '[]'); l.unshift({ ...rec, at: Date.now() }); localStorage.setItem('saleny_fb', JSON.stringify(l.slice(0, 30))); } catch (e) {}
+    let ok = false; try { if (window.sendFeedback) { await window.sendFeedback(rec); ok = true; } } catch (e) {}
+    asMsg(ok ? 'وصل بلاغك لمالك الموقع، شكراً لك! سيراجعه ويصحّحه عند الحاجة.' : 'حُفظ على جهازك لكن تعذّر إرساله الآن. جرّب لاحقاً.'); f.style.display = 'none'; setTimeout(() => { b.disabled = false; }, 8000);
+  };
+  f.appendChild(b);
+}
 // ---- snow mode ----
 function drift(h, c1, c2, amp, hl) {
   let d = 'M0 ' + h + 'V' + (h * .5), x = 0;
@@ -1690,7 +1833,7 @@ function startWind() {
   } catch (e) {}
 }
 function snowOff() {
-  document.body.classList.remove('snowy');
+  document.body.classList.remove('snowy', 'snowcaps', 'snowice'); (window.snowT || []).forEach(clearTimeout);
   const l = $('snowLayer'); if (l) l.remove();
   try { (window.windN || []).forEach(n => n.stop()); if (window.windM) windM.disconnect(); } catch (e) {}
   window.windM = null; window.windN = null;
@@ -1699,9 +1842,11 @@ function snowOn() {
   if ($('snowLayer')) return;
   document.body.classList.add('snowy');
   const lay = document.createElement('div'); lay.id = 'snowLayer'; document.documentElement.appendChild(lay);
-  const g = document.createElement('div'); g.id = 'snowGround';
-  g.innerHTML = drift(150, '#c4d9f0', '#9db8d8', .4, false) + drift(150, '#e8f1fb', '#b9d0ea', .34, false) + drift(150, '#ffffff', '#d3e3f5', .28, true);
-  g.children[0].style.transform = 'translateY(-14px)'; g.children[1].style.transform = 'translateY(-6px)'; lay.appendChild(g); lay.appendChild(topSnow());
+  window.snowT = []; let g = null;
+  const later = (f, ms) => window.snowT.push(setTimeout(f, ms)), k = S.anim ? 1 : 0;
+  later(() => { g = document.createElement('div'); g.id = 'snowGround'; g.innerHTML = drift(150, '#c4d9f0', '#9db8d8', .4, false) + drift(150, '#e8f1fb', '#b9d0ea', .34, false) + drift(150, '#ffffff', '#d3e3f5', .28, true); g.children[0].style.transform = 'translateY(-14px)'; g.children[1].style.transform = 'translateY(-6px)'; lay.appendChild(g); lay.appendChild(topSnow()); }, 5000 * k);
+  later(() => document.body.classList.add('snowcaps'), 9000 * k);
+  later(() => document.body.classList.add('snowice'), 16000 * k);
   startWind();
   if (!S.anim) return;
   const c = document.createElement('canvas'); c.id = 'snowCv'; lay.appendChild(c);
@@ -1711,7 +1856,7 @@ function snowOn() {
   const SP = [sprite(2.2), sprite(4), sprite(10, 1)], mob = lay.clientWidth < 500;
   const F = Array.from({ length: mob ? 80 : 130 }, () => { const z = Math.random() < .55 ? 0 : Math.random() < .75 ? 1 : 2; return { x: Math.random() * W, y: Math.random() * H, z, s: SP[z], v: [.5, 1.1, 2.2][z] * (.8 + Math.random() * .4), d: Math.random() * 6, a: [.6, .85, .35][z] }; });
   (function f() {
-    if (!c.isConnected) return; t++; const wind = Math.sin(t / 300) * .8 + .2, gh = g.offsetHeight * .8;
+    if (!c.isConnected) return; t++; const wind = Math.sin(t / 300) * .8 + .2, gh = g ? g.offsetHeight * .8 : 0;
     x.clearRect(0, 0, W, H);
     for (const q of F) {
       q.y += q.v; q.d += .012 + q.z * .008; q.x += Math.sin(q.d) * (.25 + q.z * .35) + wind * (.3 + q.z * .6);
@@ -1724,7 +1869,7 @@ function snowOn() {
 // ---- English UI (questions stay Arabic) ----
 const EN = {'سليني':'Saleny','تحدَّ أصدقاءك':'Challenge your friends','تنبيه هام':'Notice','حسناً، متابعة':'OK, continue','تسجيل الدخول':'Sign in','سجّل دخولك لحفظ اسمك والمنافسة بقوة':'Sign in to save your name and compete','العب كضيف':'Play as guest','تسجيل الدخول بواسطة Google':'Sign in with Google','إغلاق':'Close','الإعدادات':'Settings','الصوت':'Sound','مستوى الصوت':'Volume','وقت السؤال':'Question time','حجم الخط':'Font size','صغير':'Small','عادي':'Normal','كبير':'Large','الحركات والانتقالات':'Animations','منظور الجوال':'Phone view','وضع الثلج':'Snow mode','اللغة':'Language','حفظ':'Save','مسح السجل':'Clear history','15 ثانية':'15 seconds','30 ثانية':'30 seconds','45 ثانية':'45 seconds','60 ثانية':'60 seconds','زائر (تسجيل الدخول)':'Guest (sign in)','اختبر معلوماتك ونَافِس أصدقاءك':'Test your knowledge and beat your friends','ابدأ اللعبة':'Start game','الإدارة':'Admin','العمالقة':'Giants','الألعاب':'Games','البطولات':'Tournaments','السجل':'History','التحديات':'Challenges','13 قسم':'13 categories','أسئلة لكل المجالات':'Questions for every field','وسائل مساعدة':'Lifelines','الحفرة والفخ واتصال بصديق':'Pit, Trap, Call a friend','تطوير:':'Developed by:','كل فريق يختار 3 أقسام':'Each team picks 3 categories','اسم اللعبة':'Game name','الفريق الأول':'Team one','الفريق الثاني':'Team two','اسم الفريق':'Team name','اختر 3 وسائل مساعدة':'Pick 3 lifelines','ابدأ التحدي':'Start challenge','اختر سؤالاً. الدور بالتناوب بين الفريقين':'Pick a question. Teams take turns','أظهر الإجابة':'Show answer','ولا أحد':'Nobody','العب مرة ثانية':'Play again','غيّر الأقسام':'Change categories','الرئيسية':'Home','نقطة':'points','اختبار الذكاء':'IQ Test','الرياضة والكرة':'Sports','أفلام ومسلسلات':'Movies & Series','معلومات عامة':'General Knowledge','تكنولوجيا وبرمجة':'Tech & Coding','ألغاز وحزورات':'Riddles','جغرافيا':'Geography','إسلامي':'Islamic','تاريخ':'History','علوم':'Science','دول وعواصم':'Countries','حيوانات':'Animals','لغة عربية':'Arabic','جاوب جوابين':'Two Answers','اتصال بصديق':'Call a Friend','الحفرة':'The Pit','استريح':'Rest','الفخ':'The Trap','لوحة الأدمن':'Admin panel','ما في ألعاب مسجلة بعد':'No games yet','لعبة الذاكرة':'Memory','سباق الضغط':'Tap Race','أسرع ردّ فعل':'Reaction','خمّن الرقم':'Guess the Number','خمّن':'Guess','ابدأ':'Start','تعادل!':'Draw!','قريباً':'Coming soon','اختر 3 وسائل فقط':'Pick only 3 lifelines','كل فريق يختار 3 أقسام فقط':'3 categories per team only','تم حفظ الإعدادات':'Settings saved','تم مسح السجل':'History cleared','أهلاً بك!':'Welcome!','عادي ':'Normal','اضغط للبدء':'Tap to start','انتظر...':'Wait...','اضغط الآن!':'Tap now!','بدري!':'Too early!','الألعاب ':'Games','العربية':'العربية'};
 Object.assign(EN, {'ابدأ الألعاب':'Start games','كل فريق يختار 3 ألعاب':'Each team picks 3 games','كل فريق يختار 3 ألعاب فقط':'3 games per team only','تأكيد':'Confirm','ذاكرة الرموز':'Icon Memory','ذاكرة الأعلام':'Flag Memory','ذاكرة العواصم':'Capitals Memory','ذاكرة الحساب':'Math Memory','تسلسل الألوان':'Color Sequence','رتّب الأرقام':'Number Order','إكس أو':'Tic-Tac-Toe','شدّ الحبل':'Tug of War','أسرع حساب':'Quick Math','كلمات مبعثرة':'Scrambled Words'});
-Object.assign(EN, {'من يعرفني؟':'Who knows me?','الثيمات والألوان':'Themes & colors','رصيدك:':'Balance:','لون التمييز':'Accent color','لون الخلفية':'Background color','إعادة الألوان الافتراضية':'Reset colors','الصعوبة التلقائية':'Adaptive difficulty','إيقاف':'Off','عمودي':'Portrait','أفقي':'Landscape','مُفعّل':'Active','مفتوح':'Unlocked','تحديد الدخيل':'Odd One Out','عدسة التكبير':'Zoom Lens','تطابق سريع':'Quick Match','أقرب تخمين':'Closest Guess','مستوى أصعب':'Harder level','مستوى أهدأ':'Easier level','مستوى عادي':'Normal level','أسئلتي':'My questions','الإنجازات':'Achievements','وضع الحفلة':'Party mode','إضافة السؤال':'Add question','الموسيقى':'Music','اصطياد السمك':'Grab the Fish','ركلة جزاء':'Penalty','الضوء الأخضر':'Green Light','نفخ البالون':'Balloon Pump','رمضان كريم':'Ramadan Kareem','أدخل الكود':'Enter code','تفعيل':'Redeem','كود غير صحيح':'Invalid code','تم استخدام هذا الكود من قبل':'Code already used','اكتب الكود أولاً':'Enter a code first'});
+Object.assign(EN, {'من يعرفني؟':'Who knows me?','الثيمات والألوان':'Themes & colors','رصيدك:':'Balance:','لون التمييز':'Accent color','لون الخلفية':'Background color','إعادة الألوان الافتراضية':'Reset colors','الصعوبة التلقائية':'Adaptive difficulty','إيقاف':'Off','عمودي':'Portrait','أفقي':'Landscape','مُفعّل':'Active','مفتوح':'Unlocked','تحديد الدخيل':'Odd One Out','عدسة التكبير':'Zoom Lens','تطابق سريع':'Quick Match','أقرب تخمين':'Closest Guess','مستوى أصعب':'Harder level','مستوى أهدأ':'Easier level','مستوى عادي':'Normal level','ذكاء اصطناعي':'AI','مساعد سليني':'Saleny assistant','أسئلتي':'My questions','الإنجازات':'Achievements','وضع الحفلة':'Party mode','إضافة السؤال':'Add question','الموسيقى':'Music','اصطياد السمك':'Grab the Fish','ركلة جزاء':'Penalty','الضوء الأخضر':'Green Light','نفخ البالون':'Balloon Pump','رمضان كريم':'Ramadan Kareem','أدخل الكود':'Enter code','تفعيل':'Redeem','كود غير صحيح':'Invalid code','تم استخدام هذا الكود من قبل':'Code already used','اكتب الكود أولاً':'Enter a code first'});
 const tt = a => EN[a] || a;
 const EXR = [[/^الدور على: (.*)$/, (m, a) => 'Turn: ' + a], [/^الفائز: (.*)$/, (m, a) => 'Winner: ' + a], [/^أعلى نتيجة: (\d+) — (.*)$/, (m, a, b) => 'Top score: ' + a + ' — ' + b], [/^(\d+) نقطة$/, (m, a) => a + ' pts'], [/^(.*) — (\d+) نقطة$/, (m, a, b) => tt(a) + ' — ' + b + ' pts'], [/^وسائل (.*): فعّلها قبل اختيار السؤال$/, (m, a) => a + "'s lifelines: activate before picking"], [/^(.*) أجاب صح$/, (m, a) => a + ' answered right'], [/^الزيارات: (\d+)$/, (m, a) => 'Visits: ' + a], [/^الفريق (الأول|الثاني)$/, (m, a) => 'Team ' + (a === 'الأول' ? 'one' : 'two')]];
 function trStr(v) {
@@ -1750,13 +1895,14 @@ cqApply();
 applyS();
 applyTheme();
 walUp();
+document.body.classList.toggle('snowmode', S.snow);
 if (S.snow) setTimeout(snowOn, 3300);
 applyLang();
 addEventListener('hashchange', route);
 addEventListener('pointerdown', () => { if (!mus) musicStart(S.theme); }, { once: true });
 route();
-setTimeout(() => $('splash').classList.add('out'), 2600);
-setTimeout(() => $('splash').remove(), 3300);
+setTimeout(() => $('splash') && $('splash').classList.add('out'), 2600);
+setTimeout(() => $('splash') && $('splash').remove(), 3300);
 </script>
 </body>
 </html>
