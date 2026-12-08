@@ -381,6 +381,9 @@ body.th-sakura .logo i::before,body.th-sakura .sp-logo i::before{content:"\f5bb"
 body.snowy::after{animation:fadeIn 12s ease-in both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .sp-flakes{display:none;position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.85) 2.6px,transparent 3.6px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.8px);background-size:97px 97px,151px 151px,53px 53px;background-position:0 0,40px 60px,20px 10px;animation:flk 7s linear infinite}
 body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30px 900px,10px 960px,0 400px}}
+.cat.mine{border-color:#fde047!important;box-shadow:0 0 0 2px rgba(253,224,71,.45),0 8px 18px rgba(0,0,0,.35)}
+.mineb{position:absolute;top:8px;left:8px;background:#fde047;color:#422006;font-size:12px;font-weight:900;padding:2px 10px;border-radius:12px;z-index:4}
+.cat .art img{width:100%;height:100%;object-fit:cover;border-radius:16px}.bc h4 .mini img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 /* admin */
 #adminPanel{position:fixed;bottom:12px;right:12px;width:340px;max-width:92vw;max-height:70vh;background:rgba(26,11,46,.97);border:2px solid var(--pink);border-radius:16px;z-index:25000;display:flex;flex-direction:column;overflow:hidden;font-size:13px}
 #adminPanel .ph{background:linear-gradient(90deg,var(--pink),#9333ea);padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
@@ -552,6 +555,9 @@ body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30p
 <input id="cqA" class="inp" maxlength="60" placeholder="الإجابة الصحيحة">
 <select id="cqL" class="inp"><option value="200">200 (سهل)</option><option value="400">400 (متوسط)</option><option value="600">600 (صعب)</option></select>
 <input id="cqI" class="inp" maxlength="300" placeholder="رابط صورة للسؤال (اختياري)">
+<div class="set"><label for="cqCol">لون القسم</label><input type="color" id="cqCol" value="#0ea5e9"></div>
+<select id="cqIc" class="inp"><option value="pen-to-square">أيقونة: قلم</option><option value="heart">أيقونة: قلب</option><option value="house">أيقونة: بيت</option><option value="star">أيقونة: نجمة</option><option value="users">أيقونة: أشخاص</option><option value="gamepad">أيقونة: ألعاب</option><option value="book">أيقونة: كتاب</option><option value="music">أيقونة: موسيقى</option><option value="futbol">أيقونة: كرة</option><option value="utensils">أيقونة: أكل</option></select>
+<input id="cqCI" class="inp" maxlength="300" placeholder="رابط صورة للقسم (اختياري، تظهر بدل الأيقونة)">
 <button class="btn" onclick="cqAdd()">إضافة السؤال</button>
 </div>
 <div class="hl" id="cqLs" style="margin-top:14px"></div>
@@ -816,10 +822,11 @@ const lifeBtn = k => { const b = document.createElement('button'); b.innerHTML =
 function startCats() {
   clearInterval(G.tm); own.clear();
   const g = $('catGrid'); g.innerHTML = '';
-  CATS.forEach((c, i) => {
-    const b = document.createElement('button'); b.className = 'cat';
+  [...CATS.keys()].sort((a, b) => (b >= BASEN) - (a >= BASEN) || a - b).forEach(i => {
+    const c = CATS[i], b = document.createElement('button'); b.className = 'cat'; b.dataset.i = i;
     b.style.setProperty('--c1', ART_C[i][0]); b.style.setProperty('--c2', ART_C[i][1]);
-    b.innerHTML = '<div class="art">' + ART[i] + '</div><span class="nm">' + c[0] + '</span><em class="tag"></em>';
+    b.innerHTML = '<div class="art">' + ART[i] + '</div><span class="nm"></span><em class="tag"></em>' + (i >= BASEN ? '<b class="mineb">قسمي</b>' : '');
+    b.querySelector('.nm').textContent = c[0]; if (i >= BASEN) b.classList.add('mine');
     b.onclick = () => {
       click();
       if (own.has(i)) own.delete(i);
@@ -839,7 +846,7 @@ function startCats() {
   show('catScreen'); upd();
 }
 function upd() {
-  document.querySelectorAll('#catGrid .cat').forEach((b, i) => { const t = own.get(i); b.classList.toggle('sel', t !== undefined); b.classList.toggle('t1', t === 1); b.querySelector('.tag').textContent = t === undefined ? '' : nm(t); b.setAttribute('aria-pressed', t !== undefined); });
+  document.querySelectorAll('#catGrid .cat').forEach(b => { const i = +b.dataset.i, t = own.get(i); b.classList.toggle('sel', t !== undefined); b.classList.toggle('t1', t === 1); b.querySelector('.tag').textContent = t === undefined ? '' : nm(t); b.setAttribute('aria-pressed', t !== undefined); });
   [0, 1].forEach(t => document.querySelectorAll('#lp' + t + ' button').forEach((b, k) => b.classList.toggle('on', pick[t].has(k))));
   $('catCount').textContent = nm(0) + ': ' + cnt(0) + '/3 — ' + nm(1) + ': ' + cnt(1) + '/3';
   $('goBtn').disabled = cnt(0) < 3 || cnt(1) < 3 || pick[0].size < 3 || pick[1].size < 3;
@@ -848,9 +855,9 @@ function startGame() {
   G = {
     name: $('gname').value.trim() || 'تحدي سليني',
     n: [nm(0), nm(1)], s: [0, 0], turn: 0, pick: pick.map(x => new Set(x)), life: [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], arm: new Set(), hist: [], left: 0,
-    cats: [...own].sort((a, b) => a[0] - b[0]).map(([i, o]) => { const q = catQs(i); return { i, o, t: [...pr(q[0], q[1]), ...pr(q[2], q[3]), ...pr(q[4], q[5])].map((x, k) => ({ q: x[0], a: x[1], m: typeof x[x.length - 1] === 'object' ? x[x.length - 1] : null, p: LV[k], d: 0 })) }; })
+    cats: [...own].sort((a, b) => a[0] - b[0]).map(([i, o]) => { const q = catQs(i); return { i, o, t: [...pr(q[0], q[1]), ...pr(q[2], q[3]), ...pr(q[4], q[5])].map((x, k) => x ? { q: x[0], a: x[1], m: typeof x[x.length - 1] === 'object' ? x[x.length - 1] : null, p: LV[k], d: 0 } : { q: '', a: '', m: null, p: LV[k], d: 1, e: 1 }) }; })
   };
-  G.left = G.cats.length * 6; board();
+  G.left = G.cats.reduce((n, c) => n + c.t.filter(t => !t.d).length, 0); board();
 }
 function board(re) {
   const bd = $('board'); bd.innerHTML = ''; $('qMedia').textContent = '';
@@ -859,7 +866,7 @@ function board(re) {
     d.innerHTML = '<h4><span class="mini">' + ART[c.i] + '</span>' + CATS[c.i][0] + '<small></small></h4>';
     d.querySelector('small').textContent = G.n[c.o];
     const g = document.createElement('div'); g.className = 'tl';
-    c.t.forEach(q => { const b = document.createElement('button'); b.textContent = q.p; b.disabled = !!q.d; b.onclick = () => openQ(c, q); g.appendChild(b); });
+    c.t.forEach(q => { const b = document.createElement('button'); b.textContent = q.e ? '—' : q.p; b.disabled = !!q.d; b.onclick = () => openQ(c, q); g.appendChild(b); });
     d.appendChild(g); bd.appendChild(d);
   });
   [0, 1].forEach(i => { $('n' + i).textContent = G.n[i]; $('s' + i).textContent = G.s[i]; $('t' + i).classList.toggle('act', i === G.turn); });
@@ -1588,21 +1595,31 @@ const fixA = q => (window.FIXES && window.FIXES[q.q]) || q.a;
 const cqLoad = () => { try { return JSON.parse(localStorage.getItem(CQK) || '{}'); } catch (e) { return {}; } };
 const cqSave = o => { try { localStorage.setItem(CQK, JSON.stringify(o)); } catch (e) {} };
 const cqOk = qs => [200, 400, 600].every(l => qs.filter(x => x.l === l).length >= 2);
+const CQM = 'saleny_cqm', CQI = ['pen-to-square', 'heart', 'house', 'star', 'users', 'gamepad', 'book', 'music', 'futbol', 'utensils'];
+const cqMeta = () => { try { return JSON.parse(localStorage.getItem(CQM) || '{}'); } catch (e) { return {}; } };
 function cqApply() {
-  CATS.length = BASEN; ART.length = BASEN; ART_C.length = BASEN;
-  Object.entries(cqLoad()).forEach(([name, qs]) => { if (cqOk(qs)) { CATS.push([name, 'pen-to-square', []]); ART.push('<i class="fa-solid fa-pen-to-square"></i>'); ART_C.push(['#0ea5e9', '#075985']); } });
+  CATS.length = BASEN; ART.length = BASEN; ART_C.length = BASEN; const meta = cqMeta();
+  Object.entries(cqLoad()).forEach(([name, qs]) => {
+    if (!qs.length) return; const m = meta[name] || {}, ic = CQI.includes(m.icon) ? m.icon : 'pen-to-square', col = /^#[0-9a-f]{6}$/i.test(m.col || '') ? m.col : '#0ea5e9';
+    CATS.push([name, ic, []]);
+    ART.push(m.img && okUrl(m.img) ? '<img src="' + m.img.replace(/"/g, '%22') + '" alt="">' : '<i class="fa-solid fa-' + ic + '"></i>');
+    ART_C.push([col, '#0b1220']);
+  });
 }
 function catQs(i) {
   if (i < BASEN) { if (!QB) buildQB(); const b = QB[i]; return [...pickQs(b[200], 2), ...pickQs(b[400], 2), ...pickQs(b[600], 2)]; }
-  const qs = (cqLoad()[CATS[i][0]] || []).map(x => x.img && okUrl(x.img) ? [x.q, x.a, { img: x.img }] : [x.q, x.a]), lv = l => (cqLoad()[CATS[i][0]] || []).map((x, k) => x.l === l ? qs[k] : null).filter(Boolean);
-  return [...pickQs(lv(200), 2), ...pickQs(lv(400), 2), ...pickQs(lv(600), 2)];
+  const all = cqLoad()[CATS[i][0]] || [];
+  const lv = l => { const it = all.filter(x => x.l === l).map(x => x.img && okUrl(x.img) ? [x.q, x.a, { img: x.img }] : [x.q, x.a]), ch = it.length ? pickQs(it, Math.min(2, it.length)) : []; while (ch.length < 2) ch.push(null); return ch; };
+  return [...lv(200), ...lv(400), ...lv(600)];
 }
 function openCq() { show('cqScreen'); cqRender(); }
 function cqAdd() {
   const name = $('cqCat').value.trim(), q = $('cqQ').value.trim(), a = $('cqA').value.trim(), l = +$('cqL').value, img = $('cqI').value.trim();
   if (!name || !q || !a) return showToast('اكتب اسم القسم والسؤال والإجابة');
-  const o = cqLoad(), was = cqOk(o[name] || []); (o[name] = o[name] || []).push({ q, a, l, img: img && okUrl(img) ? img : '' });
-  cqSave(o); cqApply(); if (!was && cqOk(o[name])) setTimeout(() => showToast('قسم "' + name + '" جاهز وأضيف لخيارات ابدأ اللعبة'), 1600); $('cqQ').value = ''; $('cqA').value = ''; $('cqI').value = ''; showToast('تمت إضافة السؤال'); cqRender();
+  const o = cqLoad(), first = !(o[name] && o[name].length), was = cqOk(o[name] || []); (o[name] = o[name] || []).push({ q, a, l, img: img && okUrl(img) ? img : '' });
+  const mt = cqMeta(), ci = $('cqCI').value.trim(); mt[name] = { icon: $('cqIc').value, col: $('cqCol').value, img: ci && okUrl(ci) ? ci : '' }; try { localStorage.setItem(CQM, JSON.stringify(mt)); } catch (e) {}
+  cqSave(o); cqApply();
+  if (first) setTimeout(() => showToast('صارت لقسم "' + name + '" خانة خاصة في ابدأ اللعبة'), 1500); else if (!was && cqOk(o[name])) setTimeout(() => showToast('اكتمل قسم "' + name + '"، خاناته كلها جاهزة'), 1500); $('cqQ').value = ''; $('cqA').value = ''; $('cqI').value = ''; showToast('تمت إضافة السؤال'); cqRender();
 }
 function cqRender() {
   const o = cqLoad(), L = $('cqLs'); L.textContent = ''; $('cqDl').innerHTML = '';
@@ -1610,7 +1627,7 @@ function cqRender() {
     const op = document.createElement('option'); op.value = name; $('cqDl').appendChild(op);
     const h = document.createElement('div'); h.className = 'best'; h.style.margin = '8px 0 0';
     const need = [200, 400, 600].map(l => Math.max(0, 2 - qs.filter(x => x.l === l).length)), ready = cqOk(qs);
-    h.textContent = name + ' — ' + (ready ? 'جاهز للّعب ✓' : 'ناقص: ' + [200, 400, 600].map((l, i) => need[i] ? need[i] + ' بمستوى ' + l : '').filter(Boolean).join('، ')); L.appendChild(h);
+    h.textContent = name + ' — ' + qs.length + ' سؤال — ' + (ready ? 'كل الخانات جاهزة ✓' : 'تظهر الخانات الناقصة فارغة، أضف: ' + [200, 400, 600].map((l, i) => need[i] ? need[i] + ' بمستوى ' + l : '').filter(Boolean).join('، ')); L.appendChild(h);
     qs.forEach((x, k) => {
       const r = document.createElement('div'); r.className = 'hi'; r.innerHTML = '<b></b><span></span><button class="btn" style="width:auto;margin:6px 0 0;padding:6px 14px;background:var(--deep);box-shadow:none">حذف</button>';
       r.children[0].textContent = x.l + ' — ' + x.q; r.children[1].textContent = x.a;
