@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#701a75"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سليني"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>سليني - Saleny</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -384,6 +387,8 @@ body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30p
 .cat.mine{border-color:#fde047!important;box-shadow:0 0 0 2px rgba(253,224,71,.45),0 8px 18px rgba(0,0,0,.35)}
 .mineb{position:absolute;top:8px;left:8px;background:#fde047;color:#422006;font-size:12px;font-weight:900;padding:2px 10px;border-radius:12px;z-index:4}
 .cat .art img{width:100%;height:100%;object-fit:cover;border-radius:16px}.bc h4 .mini img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.inst{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:#fde047;color:#422006;font-weight:900;padding:8px 18px;border-radius:20px;cursor:pointer;animation:pop .6s ease-out}
+.msg.typing{opacity:.7;animation:twk 1s infinite}
 /* admin */
 #adminPanel{position:fixed;bottom:12px;right:12px;width:340px;max-width:92vw;max-height:70vh;background:rgba(26,11,46,.97);border:2px solid var(--pink);border-radius:16px;z-index:25000;display:flex;flex-direction:column;overflow:hidden;font-size:13px}
 #adminPanel .ph{background:linear-gradient(90deg,var(--pink),#9333ea);padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
@@ -401,7 +406,7 @@ body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30p
 <div id="welcomeModal" class="modal on"><div class="box">
 <i class="fa-solid fa-triangle-exclamation" style="font-size:48px;color:var(--soft);margin-bottom:14px"></i>
 <h2>تنبيه هام</h2>
-<p>الموقع قيد التطوير.<br>
+<p>الموقع قيد التطوير.<br>للاستفسار راسلني على إنستجرام:<br><a href="https://www.instagram.com/m__7_d_10" target="_blank" rel="noopener" style="color:#e1306c;font-weight:900;text-decoration:none;font-size:18px">@m__7_d_10</a></p>
 <button class="btn" onclick="closeWelcome()">حسناً، متابعة</button>
 </div></div>
 
@@ -426,6 +431,7 @@ body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30p
 <div class="set"><label for="sMusic">الموسيقى</label><input type="checkbox" id="sMusic"></div>
 <div class="set"><label for="sAdapt">الصعوبة التلقائية</label><input type="checkbox" id="sAdapt"></div>
 <button class="btn" onclick="$('settingsModal').classList.remove('on');openThemes()">الثيمات والألوان</button>
+<button class="btn" id="instBtn" onclick="installApp()">تثبيت التطبيق</button>
 <div class="set"><label for="sLang">اللغة</label><select id="sLang"><option value="ar">العربية</option><option value="en">English</option></select></div>
 <div class="set"><label for="sSnow">وضع الثلج</label><input type="checkbox" id="sSnow"></div>
 <button class="btn" onclick="saveSettings()">حفظ</button>
@@ -441,6 +447,7 @@ body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30p
 <div class="sub">اختبر معلوماتك ونَافِس أصدقائك</div>
 <div class="wal" id="wallet" onclick="openThemes()"><i class="fa-solid fa-coins"></i> <b id="walN">0</b></div>
 <div class="rm-greet">رمضان كريم</div>
+<div id="instBar" class="inst" style="display:none" onclick="installApp()"><i class="fa-solid fa-download"></i> ثبّت التطبيق على جوالك</div>
 </div>
 <div class="menu">
 <div class="mc play" onclick="startCats()"><i class="fa-solid fa-play"></i><span>ابدأ اللعبة</span></div>
@@ -456,7 +463,7 @@ body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30p
 <div class="feat"><div class="fic"><i class="fa-solid fa-layer-group"></i></div><div><h4>13 قسم</h4><p>أسئلة لكل المجالات</p></div></div>
 <div class="feat"><div class="fic" style="color:#e879f9;background:rgba(192,38,211,.15)"><i class="fa-solid fa-gamepad"></i></div><div><h4>وسائل مساعدة</h4><p>الحفرة والفخ واتصال بصديق</p></div></div>
 </div>
-
+<a href="https://www.instagram.com/m__7_d_10" target="_blank" rel="noopener" class="credit"><span>تطوير:</span><b>M__7_D_10</b></a>
 </div>
 </div>
 
@@ -489,6 +496,12 @@ body.snowmode .sp-flakes{display:block}@keyframes flk{to{background-position:30p
 <button class="lk" id="rpBtn" onclick="openAs({q:G.q.q,a:fixA(G.q)})">بلّغ عن خطأ في هذا السؤال</button>
 <div id="judge" class="help" style="display:none;margin-top:16px"><button id="j0" onclick="judge(0)"></button><button id="j1" onclick="judge(1)"></button><button onclick="judge(-1)">ولا أحد</button></div>
 </div>
+
+<div id="iosModal" class="modal"><div class="box" style="text-align:right">
+<h2 style="text-align:center">تثبيت سليني على الآيفون</h2>
+<p>1) اضغط زر المشاركة <i class="fa-solid fa-arrow-up-from-bracket"></i> أسفل متصفح Safari.<br>2) اختر "إضافة إلى الشاشة الرئيسية".<br>3) اضغط "إضافة".</p>
+<button class="btn" onclick="$('iosModal').classList.remove('on')">فهمت</button>
+</div></div>
 
 <div id="callModal" class="modal"><div class="box" style="text-align:center">
 <div class="cph"><i class="fa-solid fa-phone"></i></div>
@@ -1256,6 +1269,7 @@ function applyTheme() {
   if (S.cAcc) { r.setProperty('--pink', S.cAcc); r.setProperty('--soft', 'color-mix(in srgb,' + S.cAcc + ' 55%,#fff)'); }
   if (S.cBg) { r.setProperty('--bg', S.cBg); r.setProperty('--card', 'color-mix(in srgb,' + S.cBg + ' 84%,#fff)'); r.setProperty('--deep', 'color-mix(in srgb,' + S.cBg + ' 92%,#fff)'); }
   document.body.classList.add('th-' + S.theme);
+  { const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = (TH[S.theme] && TH[S.theme].v['--h1']) || '#701a75'; }
   let dc = $('deco'); if (!dc) { dc = document.createElement('div'); dc.id = 'deco'; document.documentElement.appendChild(dc); }
   const dh = decoHTML(S.theme); dc.innerHTML = dh;
   document.querySelectorAll('.sp-deco').forEach(e => { e.innerHTML = dh; }); setGreet();
@@ -1782,18 +1796,66 @@ const AS_FAQ = [
   [/ثلج|ريح|شتا/, 'وضع الثلج من الإعدادات: يبدأ بتساقط الثلج، ثم يتراكم على الأسفل، ثم الحواف والجليد. صوت الريح يأتي معه فقط ويتبع مستوى الصوت.'],
   [/كيف.*(ألعب|العب)|ابدأ|بداية|قواعد/, 'ابدأ اللعبة: كل فريق يختار 3 أقسام وأسماء ووسائل. اختاروا خانة (200 سهل، 400 متوسط، 600 صعب)، ناقشوا الإجابة، اضغطوا "أظهر الإجابة" وحدّدوا من أجاب صح.']
 ];
-function asMsg(t, me) { const d = document.createElement('div'); d.className = 'msg ' + (me ? 'me' : 'bot'); d.textContent = t; $('asLog').appendChild(d); $('asLog').scrollTop = 1e5; }
+function asMsg(t, me) { const d = document.createElement('div'); d.className = 'msg ' + (me ? 'me' : 'bot'); d.textContent = t; $('asLog').appendChild(d); $('asLog').scrollTop = 1e5; return d; }
 function asChips() {
   const c = $('asChips'); c.textContent = '';
-  [['كيف ألعب؟', () => asAsk('كيف ألعب؟')], ['وسائل المساعدة', () => asAsk('وسائل المساعدة')], ['الثلج والثيمات', () => asAsk('الثلج')], ['بلّغ عن خطأ', () => asForm('error')], ['أرسل استشارة', () => asForm('consult')]].forEach(([n, f]) => { const b = document.createElement('button'); b.textContent = n; b.style.flex = '1 1 40%'; b.onclick = f; c.appendChild(b); });
+  [['كيف ألعب؟', () => asAsk('كيف ألعب؟', 1)], ['وسائل المساعدة', () => asAsk('وسائل المساعدة', 1)], ['الثلج والثيمات', () => asAsk('الثلج', 1)], ['بلّغ عن خطأ', () => asForm('error')], ['أرسل استشارة', () => asForm('consult')]].forEach(([n, f]) => { const b = document.createElement('button'); b.textContent = n; b.style.flex = '1 1 40%'; b.onclick = f; c.appendChild(b); });
 }
 function openAs(pre) {
   $('asModal').classList.add('on');
-  if (!$('asLog').children.length) { asMsg('أهلاً! أنا مساعد سليني. اسألني عن اللعبة، أو أرسل استشارة أو بلاغ عن خطأ بسؤال لمالك الموقع ليراجعه ويصحّحه.'); asChips(); }
+  if (!$('asLog').children.length) { asMsg(aiOn() ? 'أهلاً! أنا مساعد سليني بالذكاء الاصطناعي. اسألني عن أي شيء، أو اطلب مني أي أمر داخل الموقع مثل: فعّل الثلج، افتح الثيمات، ابدأ حفلة.' : 'أهلاً! أنا مساعد سليني. أنفّذ أوامر مثل: فعّل الثلج، افتح الثيمات، ابدأ حفلة، وأجاوب عن اللعبة، وأستقبل استشاراتك وبلاغاتك لمالك الموقع.'); $('asIn').placeholder = aiOn() ? 'اسألني أي شيء...' : 'اكتب سؤالك أو أمرك...'; asChips(); }
   if (pre) asForm('error', pre);
 }
 function closeAs() { $('asModal').classList.remove('on'); }
-function asAsk(t) { asMsg(t, 1); const f = AS_FAQ.find(x => x[0].test(t)); if (f) asMsg(f[1]); else { asMsg('ما عندي جواب جاهز لهذا. تقدر ترسله كاستشارة لمالك الموقع:'); asForm('consult', { note: t }); } }
+// ضع رابط الـ Worker هنا بعد نشره (انظر ai-worker.js)، مثال: 'https://saleny-ai.اسمك.workers.dev'
+let AI_ENDPOINT = 'ضع_رابط_الخادم_هنا';
+const aiOn = () => /^https:\/\//.test(AI_ENDPOINT);
+const asHist = []; let asBusy = false, asLast = 0;
+const nrm = t => t.replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+const INTENTS = [
+  ['(اطفي|ايقاف|وقف|الغ|اغلق|سكر|بطل|عطل).*ثلج', { do: 'snow', on: false }, 'أوقفت وضع الثلج'],
+  ['(فعل|شغل|ابغى|ابي|بدي|افتح|حط|ركب).*ثلج', { do: 'snow', on: true }, 'فعّلت وضع الثلج'],
+  ['(غير|فعل|شغل|خلي|حط|بدل|ابغى|ابي|بدي).*(نيون|رمضان|فضا|فرعون|تكنولوج|غابه|غروب|ساكورا|محيط|ذهب|كلاسيك|سليني)', m => ({ do: 'theme', id: [['نيون', 'neon'], ['رمضان', 'ramadan'], ['فضا', 'space'], ['فرعون', 'pharaoh'], ['تكنولوج', 'tech'], ['غابه', 'forest'], ['غروب', 'sunset'], ['ساكورا', 'sakura'], ['محيط', 'ocean'], ['ذهب', 'gold'], ['كلاسيك', 'classic'], ['سليني', 'base']].find(x => m[2] === x[0])[1] }), 'جاري تغيير الثيم'],
+  ['(افتح|روح|ودني|ابغى|ابي|بدي|وريني|اعرض|غير).*(ثيم|الوان)', { do: 'open', to: 'themes' }, 'فتحت لك الثيمات والألوان'],
+  ['حفله|(3|4|ثلاث|اربع).*لاعب', { do: 'open', to: 'party' }, 'فتحت وضع الحفلة'],
+  ['(افتح|وريني|اعرض|روح).*سجل', { do: 'open', to: 'hist' }, 'فتحت السجل'],
+  ['انجاز|مكافا|يومي', { do: 'open', to: 'ach' }, 'فتحت الإنجازات والمكافأة اليومية'],
+  ['اسيلتي|اضاف.*(سوال|اسيله)', { do: 'open', to: 'cq' }, 'فتحت "أسئلتي"'],
+  ['يعرفني', { do: 'open', to: 'vibe' }, 'فتحت تحدي "من يعرفني؟"'],
+  ['(افتح|روح|ودني|وريني).*اعدادات', { do: 'open', to: 'settings' }, 'فتحت الإعدادات'],
+  ['(افتح|ابي|ابغى|بدي|روح|ودني|العب).*الالعاب', { do: 'open', to: 'games' }, 'فتحت الألعاب'],
+  ['(ابدا|ابدء|يلا).*(اللعبه|لعبه)', { do: 'open', to: 'play' }, 'يلا نبدأ! اختاروا الأقسام'],
+  ['وقت.*?(15|30|45|60)', m => ({ do: 'setting', key: 'timer', value: +m[1] }), 'غيّرت وقت السؤال']
+].map(([r, a, m]) => [new RegExp(nrm(r)), a, m]);
+function localIntent(t) { const n = nrm(t); for (const [re, a, m] of INTENTS) { const x = re.exec(n); if (x) return [typeof a === 'function' ? a(x) : a, m]; } return null; }
+function runAct(a) {
+  try {
+    if (!a || typeof a !== 'object') return;
+    if (a.do === 'open') { const f = { themes: openThemes, cq: openCq, ach: openAch, hist: showHist, games: startGames, party: startParty, play: startCats, vibe: startVibe, settings: openSettings, home: () => show('homeScreen') }[a.to]; if (f) { closeAs(); f(); } }
+    else if (a.do === 'theme') { if (!TH[a.id]) return; if (S.owned.includes(a.id)) { S.theme = a.id; saveS(); applyTheme(); musicStart(a.id); closeAs(); playSplash(2200); } else showToast('هذا الثيم مقفل، تحتاج ' + TH[a.id].c + ' نقطة'); }
+    else if (a.do === 'snow') { S.snow = !!a.on; saveS(); document.body.classList.toggle('snowmode', S.snow); if (S.snow) snowOn(); else snowOff(); showToast(S.snow ? 'تم تفعيل الثلج' : 'تم إيقاف الثلج'); }
+    else if (a.do === 'setting') { const k = a.key, v = a.value; if (k === 'timer' && [15, 30, 45, 60].includes(+v)) S.timer = +v; else if (['sound', 'music', 'adaptive'].includes(k)) S[k] = !!v; else if (k === 'vol') S.vol = Math.max(0, Math.min(1, +v || 0)); else return; saveS(); applyS(); showToast('تم تغيير الإعداد'); }
+    else if (a.do === 'addq') { const cat = String(a.cat || '').slice(0, 20), q = String(a.q || '').slice(0, 140), an = String(a.a || '').slice(0, 60); if (!cat || !q || !an) return; if (!confirm('إضافة هذا السؤال إلى قسم "' + cat + '"؟\n' + q + '\nالجواب: ' + an)) return; const o = cqLoad(); (o[cat] = o[cat] || []).push({ q, a: an, l: [200, 400, 600].includes(+a.l) ? +a.l : 200, img: '' }); cqSave(o); cqApply(); showToast('تمت إضافة السؤال'); }
+    else if (a.do === 'report') openAs({ q: String(a.q || ''), a: String(a.a || '') });
+  } catch (e) {}
+}
+async function asAsk(t, quick) {
+  asMsg(t, 1);
+  const li = localIntent(t); if (li) { asMsg(li[1]); setTimeout(() => runAct(li[0]), 600); return; }
+  const f = AS_FAQ.find(x => x[0].test(t));
+  if (f && (quick || !aiOn())) { asMsg(f[1]); return; }
+  if (!aiOn()) { asMsg('ما عندي جواب جاهز لهذا. تقدر ترسله كاستشارة لمالك الموقع:'); asForm('consult', { note: t }); return; }
+  if (asBusy) return; if (Date.now() - asLast < 1500) { asMsg('لحظة، أرسل رسالة وحدة كل ثانيتين تقريباً.'); return; }
+  asBusy = true; asLast = Date.now(); const w = asMsg('...', 0); w.classList.add('typing'); asHist.push({ role: 'user', content: t.slice(0, 1000) });
+  try {
+    const r = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: asHist.slice(-10), ctx: { theme: S.theme, lang: S.lang, screen: (document.querySelector('.screen.on') || {}).id } }) });
+    const j = await r.json(); if (!r.ok || !j.reply) throw 0;
+    const acts = [...j.reply.matchAll(/<<ACTION\s+(\{[\s\S]*?\})\s*>>/g)], txt = j.reply.replace(/<<ACTION[\s\S]*?>>/g, '').trim();
+    w.classList.remove('typing'); w.textContent = txt || 'تم.'; asHist.push({ role: 'assistant', content: txt || 'تم.' });
+    acts.forEach(m => { try { runAct(JSON.parse(m[1])); } catch (e) {} });
+  } catch (e) { w.classList.remove('typing'); w.textContent = 'تعذّر الاتصال بالمساعد الآن. جرّب بعد قليل، أو أرسلها كاستشارة.'; asHist.pop(); }
+  asBusy = false;
+}
 function asSend() { const t = $('asIn').value.trim(); if (!t) return; $('asIn').value = ''; asAsk(t); }
 function asForm(type, pre) {
   pre = pre || {}; const f = $('asForm'); f.style.display = 'block'; f.textContent = '';
@@ -1809,6 +1871,21 @@ function asForm(type, pre) {
   };
   f.appendChild(b);
 }
+// ---- installable app (PWA) ----
+let dip = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function instUp() {
+  const on = !isStandalone() && (dip || isIOS), b = $('instBar'), t = $('instBtn');
+  if (b) b.style.display = on ? 'flex' : 'none'; if (t) t.style.display = isStandalone() ? 'none' : '';
+}
+async function installApp() {
+  if (dip) { dip.prompt(); try { await dip.userChoice; } catch (e) {} dip = null; instUp(); return; }
+  if (isIOS) $('iosModal').classList.add('on'); else showToast('افتح قائمة المتصفح واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); dip = e; instUp(); });
+addEventListener('appinstalled', () => { dip = null; showToast('تم تثبيت سليني!'); instUp(); });
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // ---- snow mode ----
 function drift(h, c1, c2, amp, hl) {
   let d = 'M0 ' + h + 'V' + (h * .5), x = 0;
@@ -1886,7 +1963,7 @@ function snowOn() {
 // ---- English UI (questions stay Arabic) ----
 const EN = {'سليني':'Saleny','تحدَّ أصدقاءك':'Challenge your friends','تنبيه هام':'Notice','حسناً، متابعة':'OK, continue','تسجيل الدخول':'Sign in','سجّل دخولك لحفظ اسمك والمنافسة بقوة':'Sign in to save your name and compete','العب كضيف':'Play as guest','تسجيل الدخول بواسطة Google':'Sign in with Google','إغلاق':'Close','الإعدادات':'Settings','الصوت':'Sound','مستوى الصوت':'Volume','وقت السؤال':'Question time','حجم الخط':'Font size','صغير':'Small','عادي':'Normal','كبير':'Large','الحركات والانتقالات':'Animations','منظور الجوال':'Phone view','وضع الثلج':'Snow mode','اللغة':'Language','حفظ':'Save','مسح السجل':'Clear history','15 ثانية':'15 seconds','30 ثانية':'30 seconds','45 ثانية':'45 seconds','60 ثانية':'60 seconds','زائر (تسجيل الدخول)':'Guest (sign in)','اختبر معلوماتك ونَافِس أصدقاءك':'Test your knowledge and beat your friends','ابدأ اللعبة':'Start game','الإدارة':'Admin','العمالقة':'Giants','الألعاب':'Games','البطولات':'Tournaments','السجل':'History','التحديات':'Challenges','13 قسم':'13 categories','أسئلة لكل المجالات':'Questions for every field','وسائل مساعدة':'Lifelines','الحفرة والفخ واتصال بصديق':'Pit, Trap, Call a friend','تطوير:':'Developed by:','كل فريق يختار 3 أقسام':'Each team picks 3 categories','اسم اللعبة':'Game name','الفريق الأول':'Team one','الفريق الثاني':'Team two','اسم الفريق':'Team name','اختر 3 وسائل مساعدة':'Pick 3 lifelines','ابدأ التحدي':'Start challenge','اختر سؤالاً. الدور بالتناوب بين الفريقين':'Pick a question. Teams take turns','أظهر الإجابة':'Show answer','ولا أحد':'Nobody','العب مرة ثانية':'Play again','غيّر الأقسام':'Change categories','الرئيسية':'Home','نقطة':'points','اختبار الذكاء':'IQ Test','الرياضة والكرة':'Sports','أفلام ومسلسلات':'Movies & Series','معلومات عامة':'General Knowledge','تكنولوجيا وبرمجة':'Tech & Coding','ألغاز وحزورات':'Riddles','جغرافيا':'Geography','إسلامي':'Islamic','تاريخ':'History','علوم':'Science','دول وعواصم':'Countries','حيوانات':'Animals','لغة عربية':'Arabic','جاوب جوابين':'Two Answers','اتصال بصديق':'Call a Friend','الحفرة':'The Pit','استريح':'Rest','الفخ':'The Trap','لوحة الأدمن':'Admin panel','ما في ألعاب مسجلة بعد':'No games yet','لعبة الذاكرة':'Memory','سباق الضغط':'Tap Race','أسرع ردّ فعل':'Reaction','خمّن الرقم':'Guess the Number','خمّن':'Guess','ابدأ':'Start','تعادل!':'Draw!','قريباً':'Coming soon','اختر 3 وسائل فقط':'Pick only 3 lifelines','كل فريق يختار 3 أقسام فقط':'3 categories per team only','تم حفظ الإعدادات':'Settings saved','تم مسح السجل':'History cleared','أهلاً بك!':'Welcome!','عادي ':'Normal','اضغط للبدء':'Tap to start','انتظر...':'Wait...','اضغط الآن!':'Tap now!','بدري!':'Too early!','الألعاب ':'Games','العربية':'العربية'};
 Object.assign(EN, {'ابدأ الألعاب':'Start games','كل فريق يختار 3 ألعاب':'Each team picks 3 games','كل فريق يختار 3 ألعاب فقط':'3 games per team only','تأكيد':'Confirm','ذاكرة الرموز':'Icon Memory','ذاكرة الأعلام':'Flag Memory','ذاكرة العواصم':'Capitals Memory','ذاكرة الحساب':'Math Memory','تسلسل الألوان':'Color Sequence','رتّب الأرقام':'Number Order','إكس أو':'Tic-Tac-Toe','شدّ الحبل':'Tug of War','أسرع حساب':'Quick Math','كلمات مبعثرة':'Scrambled Words'});
-Object.assign(EN, {'من يعرفني؟':'Who knows me?','الثيمات والألوان':'Themes & colors','رصيدك:':'Balance:','لون التمييز':'Accent color','لون الخلفية':'Background color','إعادة الألوان الافتراضية':'Reset colors','الصعوبة التلقائية':'Adaptive difficulty','إيقاف':'Off','عمودي':'Portrait','أفقي':'Landscape','مُفعّل':'Active','مفتوح':'Unlocked','تحديد الدخيل':'Odd One Out','عدسة التكبير':'Zoom Lens','تطابق سريع':'Quick Match','أقرب تخمين':'Closest Guess','مستوى أصعب':'Harder level','مستوى أهدأ':'Easier level','مستوى عادي':'Normal level','ذكاء اصطناعي':'AI','مساعد سليني':'Saleny assistant','أسئلتي':'My questions','الإنجازات':'Achievements','وضع الحفلة':'Party mode','إضافة السؤال':'Add question','الموسيقى':'Music','اصطياد السمك':'Grab the Fish','ركلة جزاء':'Penalty','الضوء الأخضر':'Green Light','نفخ البالون':'Balloon Pump','رمضان كريم':'Ramadan Kareem','أدخل الكود':'Enter code','تفعيل':'Redeem','كود غير صحيح':'Invalid code','تم استخدام هذا الكود من قبل':'Code already used','اكتب الكود أولاً':'Enter a code first'});
+Object.assign(EN, {'من يعرفني؟':'Who knows me?','الثيمات والألوان':'Themes & colors','رصيدك:':'Balance:','لون التمييز':'Accent color','لون الخلفية':'Background color','إعادة الألوان الافتراضية':'Reset colors','الصعوبة التلقائية':'Adaptive difficulty','إيقاف':'Off','عمودي':'Portrait','أفقي':'Landscape','مُفعّل':'Active','مفتوح':'Unlocked','تحديد الدخيل':'Odd One Out','عدسة التكبير':'Zoom Lens','تطابق سريع':'Quick Match','أقرب تخمين':'Closest Guess','مستوى أصعب':'Harder level','مستوى أهدأ':'Easier level','مستوى عادي':'Normal level','تثبيت التطبيق':'Install app','ثبّت التطبيق على جوالك':'Install the app','ذكاء اصطناعي':'AI','مساعد سليني':'Saleny assistant','أسئلتي':'My questions','الإنجازات':'Achievements','وضع الحفلة':'Party mode','إضافة السؤال':'Add question','الموسيقى':'Music','اصطياد السمك':'Grab the Fish','ركلة جزاء':'Penalty','الضوء الأخضر':'Green Light','نفخ البالون':'Balloon Pump','رمضان كريم':'Ramadan Kareem','أدخل الكود':'Enter code','تفعيل':'Redeem','كود غير صحيح':'Invalid code','تم استخدام هذا الكود من قبل':'Code already used','اكتب الكود أولاً':'Enter a code first'});
 const tt = a => EN[a] || a;
 const EXR = [[/^الدور على: (.*)$/, (m, a) => 'Turn: ' + a], [/^الفائز: (.*)$/, (m, a) => 'Winner: ' + a], [/^أعلى نتيجة: (\d+) — (.*)$/, (m, a, b) => 'Top score: ' + a + ' — ' + b], [/^(\d+) نقطة$/, (m, a) => a + ' pts'], [/^(.*) — (\d+) نقطة$/, (m, a, b) => tt(a) + ' — ' + b + ' pts'], [/^وسائل (.*): فعّلها قبل اختيار السؤال$/, (m, a) => a + "'s lifelines: activate before picking"], [/^(.*) أجاب صح$/, (m, a) => a + ' answered right'], [/^الزيارات: (\d+)$/, (m, a) => 'Visits: ' + a], [/^الفريق (الأول|الثاني)$/, (m, a) => 'Team ' + (a === 'الأول' ? 'one' : 'two')]];
 function trStr(v) {
@@ -1911,6 +1988,7 @@ function applyLang() {
 cqApply();
 applyS();
 applyTheme();
+instUp();
 walUp();
 document.body.classList.toggle('snowmode', S.snow);
 if (S.snow) setTimeout(snowOn, 3300);
